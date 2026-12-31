@@ -27,6 +27,7 @@ jobs:
     env:
       PYTHONUTF8: "1"
       TREMPLIN_SANS_TACHES: "1" # aucune collecte d'offres pendant les essais
+      UV_PYTHON_PREFERENCE: only-managed # comme sur un ordinateur sans Python : uv télécharge le sien
     defaults:
       run:
         working-directory: "Dossier d'essai é/tremplin" # espace, accent et apostrophe, comme chez de vraies personnes
@@ -68,7 +69,10 @@ jobs:
 
       - name: Tests
         shell: bash
-        run: ls tests/test_*.py | xargs -P 4 -I{} ${{ matrix.python }} -m pytest --no-header {}
+        run: |
+          ls tests/test_*.py | xargs -P 4 -I{} ${{ matrix.python }} -m pytest --no-header {} | tee ../tests.txt && exit 0
+          grep -E "^(FAILED|ERROR|E  )" ../tests.txt | head -n 9 | sed "s/^/::error::/" # la cause, en haut de la page de l'essai
+          exit 1
 
       - name: Journal, en cas d'échec
         if: failure()

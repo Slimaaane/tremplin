@@ -19,7 +19,7 @@ import pypdfium2 as pdfium
 from .. import config, systeme
 
 GABARITS = {
-    "classique": "Classique, le style de ton CV actuel",
+    "classique": "Classique, nom centré et rubriques soulignées",
     "moderne": "Moderne, dates en marge",
     "sobre": "Sobre, noir et blanc, sans icône",
 }

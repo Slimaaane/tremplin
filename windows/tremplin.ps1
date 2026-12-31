@@ -59,7 +59,7 @@ function Installer {
   $manque = @()
   if (-not (Get-Command 'uv' -ErrorAction SilentlyContinue)) { $manque += 'winget install -e --id astral-sh.uv' }
   if (-not $prete -and -not (Get-Command 'npm.cmd' -ErrorAction SilentlyContinue)) { $manque += 'winget install -e --id OpenJS.NodeJS.LTS' }
-  if ($manque) { Arreter ("Il manque de quoi installer Tremplin. Ouvre PowerShell et lance d'abord :`n`n  " + ($manque -join "`n  ")) }
+  if ($manque) { Arreter "Il manque de quoi installer Tremplin. Ouvre PowerShell, lance cette commande, puis rouvre Tremplin.bat :`n`n  $($manque -join '; ')" }
 
   ArreterLeFond  # Windows refuse de remplacer un fichier en cours d'utilisation
 
@@ -102,7 +102,7 @@ function Installer {
   } else {
     Push-Location 'frontend'
     & npm.cmd ci --no-fund --no-audit --silent
-    if ($LASTEXITCODE -eq 0) { & npm.cmd run build --silent }
+    if ($LASTEXITCODE -eq 0) { & npm.cmd run build --silent '--' --logLevel warn }
     Pop-Location
     Verifier 'Interface web'
     Write-Host '     construite'

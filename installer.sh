@@ -67,7 +67,7 @@ echo "4/4  Interface web"
 if [ -n "$INTERFACE_PRETE" ]; then
   echo "     déjà construite"
 else
-  (cd frontend && npm ci --no-fund --no-audit --silent && npm run build --silent)
+  (cd frontend && npm ci --no-fund --no-audit --silent && npm run build --silent -- --logLevel warn)
   echo "     construite"
 fi
 

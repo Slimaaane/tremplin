@@ -123,4 +123,8 @@ def principal() -> None:
 
 
 if __name__ == "__main__":
-    principal()
+    try:
+        principal()
+    except (Exception, SystemExit) as e:
+        print(f"::error title=Essai::{type(e).__name__} : {e}".replace("\n", " "), flush=True)  # en haut de la page de l'essai
+        raise

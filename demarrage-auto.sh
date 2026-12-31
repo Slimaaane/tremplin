@@ -8,6 +8,15 @@ NOM="local.tremplin"
 FICHIER="$HOME/Library/LaunchAgents/$NOM.plist"
 SESSION="gui/$(id -u)"
 
+# Arrête la copie en cours et attend sa fin : macOS refuse de relancer un programme qui se ferme encore.
+arreter() {
+  launchctl bootout "$SESSION/$NOM" 2>/dev/null || true
+  for _ in {1..100}; do
+    launchctl print "$SESSION/$NOM" >/dev/null 2>&1 || return 0
+    sleep 0.2
+  done
+}
+
 case "${1:-etat}" in
   activer)
     if [ ! -x .venv/bin/python ]; then
@@ -34,13 +43,13 @@ with open(fichier, "wb") as f:
         "StandardErrorPath": f"{dossier}/donnees/journaux/demarrage.log",
     }, f)
 PYTHON
-    launchctl bootout "$SESSION/$NOM" 2>/dev/null || true
+    arreter
     launchctl bootstrap "$SESSION" "$FICHIER"
     echo "Activé. Tremplin tourne sur http://localhost:8420 et démarrera avec ta session."
     echo "Si tu changes ce dossier de place, relance ./demarrage-auto.sh activer"
     ;;
   desactiver)
-    launchctl bootout "$SESSION/$NOM" 2>/dev/null || true
+    arreter
     rm -f "$FICHIER"
     echo "Désactivé. Tes données ne bougent pas ; ouvre Tremplin avec Tremplin.command quand tu en as besoin."
     ;;

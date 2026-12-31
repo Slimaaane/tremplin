@@ -31,10 +31,10 @@ Tremplin fonctionne sur **Mac** et sur **Windows 10 ou 11**. Linux n'est pas pri
 1. Ouvre **PowerShell** depuis le menu Démarrer, puis installe les trois outils nécessaires :
 
    ```powershell
-   winget install -e --id astral-sh.uv
-   winget install -e --id OpenJS.NodeJS.LTS
-   winget install -e --id Git.Git
+   winget install -e --id astral-sh.uv; winget install -e --id OpenJS.NodeJS.LTS; winget install -e --id Git.Git
    ```
+
+   Windows peut te demander d'accepter des conditions, puis d'autoriser chaque installation : réponds oui.
 
 2. Ferme PowerShell, rouvre-le, puis récupère le projet :
 
