@@ -6,11 +6,27 @@ cd "$(dirname "$0")"
 VERSION="0.17.0"
 MOTEUR="outils/tectonic"
 
-echo "1/4  Environnement Python"
-if ! command -v uv >/dev/null 2>&1; then
-  echo "     uv est introuvable. Installe-le avec : brew install uv" >&2
+if [ "$(uname -s)" != "Darwin" ]; then
+  echo "Tremplin ne fonctionne que sur Mac pour l'instant." >&2
   exit 1
 fi
+
+# L'interface est à construire si elle manque, ou si son code a changé depuis (après un « git pull »).
+INTERFACE_PRETE=""
+if [ -f frontend/dist/index.html ] && [ -z "$(find frontend/src frontend/public frontend/index.html frontend/package-lock.json -type f ! -name .DS_Store -newer frontend/dist/index.html -print -quit)" ]; then
+  INTERFACE_PRETE=1
+fi
+
+# Dit tout de suite ce qui manque, avant les téléchargements.
+MANQUE=""
+command -v uv >/dev/null 2>&1 || MANQUE=" uv"
+[ -n "$INTERFACE_PRETE" ] || command -v npm >/dev/null 2>&1 || MANQUE="$MANQUE node"
+if [ -n "$MANQUE" ]; then
+  echo "Il manque de quoi installer Tremplin. Lance d'abord : brew install$MANQUE" >&2
+  exit 1
+fi
+
+echo "1/4  Environnement Python"
 uv sync --quiet
 
 echo "2/4  Moteur LaTeX (Tectonic $VERSION)"
@@ -48,14 +64,11 @@ else
 fi
 
 echo "4/4  Interface web"
-if [ -f frontend/dist/index.html ]; then
+if [ -n "$INTERFACE_PRETE" ]; then
   echo "     déjà construite"
-elif command -v npm >/dev/null 2>&1; then
+else
   (cd frontend && npm ci --no-fund --no-audit --silent && npm run build --silent)
   echo "     construite"
-else
-  echo "     npm est introuvable : installe Node.js avec brew install node, puis relance ce script." >&2
-  exit 1
 fi
 
 echo

@@ -24,9 +24,9 @@ Il faut un **Mac**. Windows et Linux ne sont pas pris en charge.
    cd tremplin && ./Tremplin.command
    ```
 
-La première fois, l'installation prend quelques minutes. Tout reste dans ce dossier.
+La première fois, l'installation prend quelques minutes. L'application et tes données restent dans ce dossier.
 
-**Commence par ton profil.** Tremplin s'ouvre avec celui d'une personne fictive, Camille Exemple. Dans **Mon profil**, clique sur « Partir d'un profil vide », puis remplis le tien : tes CV et tes lettres n'utilisent que ce qui s'y trouve. Choisis ensuite tes métiers et tes régions dans **Réglages**.
+**Commence par ton profil.** Tremplin s'ouvre avec celui d'une personne fictive, Camille Exemple. Dans **Mon profil**, clique sur « Partir d'un profil vide », puis remplis le tien : tes CV et tes lettres n'utilisent que ce qui s'y trouve. Choisis ensuite tes métiers, tes régions et ton expérience dans **Réglages** : au départ, Tremplin cherche des postes de Data Analyst et de BI en Île-de-France.
 
 Tremplin connaît les métiers de la data : analyse, BI, data engineering, data science. Pour un autre domaine, le score et l'adaptation du CV ne serviront pas à grand-chose.
 
@@ -47,6 +47,12 @@ Pour qu'il tourne en permanence et te prévienne sans rien lancer :
 ```
 
 `./demarrage-auto.sh desactiver` annule tout.
+
+Pour récupérer une nouvelle version, lance ceci dans le dossier du projet, puis rouvre `Tremplin.command`. Tes données ne bougent pas.
+
+```bash
+git pull
+```
 
 ## Les vingt premières minutes
 
@@ -221,7 +227,7 @@ uv run pytest
 
 Essayer une modification sans toucher à tes données : `TREMPLIN_DONNEES` choisit un autre dossier, `TREMPLIN_PORT` un autre port, `TREMPLIN_INTERFACE` une autre version compilée de l'interface.
 
-Reconstruire l'interface après une modification :
+Après une modification de l'interface, `Tremplin.command` la reconstruit. À la main :
 
 ```bash
 cd frontend && npm ci && npm run build

@@ -35,7 +35,8 @@ def test_partir_d_un_profil_vide(api):
     assert d["exemple"] is False and not any(p["identite"].values()) and not (p["experiences"] or p["projets"] or p["formations"] or p["competences"])
     assert p["groupes"] and p["reponses"] and not any(r["reponse"] for r in p["reponses"])
     assert "Camille" not in str(p) and "Orbite" not in str(p)
-    assert api.get("/api/tableau").json()["a_faire"][0]["titre"] == "Remplir ton profil"
+    accueil = api.get("/api/tableau").json()
+    assert accueil["a_faire"][0]["titre"] == "Remplir ton profil" and accueil["plan"]["dite"] is False
     for page in PAGES:
         assert api.get(f"/api{page}").status_code == 200, page
     for piece in ("cv", "lettre"):

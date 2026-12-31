@@ -71,7 +71,7 @@ export interface CandidatureComplete extends Candidature {
 
 export interface Tableau {
   compteurs: Record<'offres_pertinentes' | 'offres_nouvelles' | 'envoyees' | 'en_attente' | 'en_cours' | 'reponses' | 'entretiens' | 'propositions' | 'refus', number> & { taux_reponse: number | null; delai_median: number | null }
-  plan: { phase: string; faites: number; total: number; fin: string; prochaines: { id: string; titre: string; lien: string; echeance: string | null }[]; mois: number; disponible: string }
+  plan: { phase: string; faites: number; total: number; fin: string; prochaines: { id: string; titre: string; lien: string; echeance: string | null }[]; mois: number; disponible: string; dite: boolean }
   entonnoir: { etape: string; nb: number }[]; semaines: { debut: string; envoyees: number; reponses: number }[]; objectif: { cible: number; fait: number }
   a_faire: { type: string; titre: string; detail: string; quand: string | null; lien: string }[]
   meilleures: { id: number; titre: string; entreprise: string; ville: string; score: number; contrat: string | null; publiee_le: string | null }[]

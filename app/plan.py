@@ -123,11 +123,11 @@ def _taches(s: Session, jour: date) -> list[dict[str, Any]]:
         _tache("bases", "entreprises", "Suivre dix entreprises", "Celles qui recrutent déjà dans tes critères sont proposées.", "/entreprises?vue=suggestions", len(suivies), 10),
         _tache("bases", "linkedin", "Mettre ton profil LinkedIn à jour", f"Un titre clair (métier, outil principal{', disponible en ' + dispo.lower() if dispo else ''}), les mêmes chiffres que sur ton CV, et le signal « à l'écoute » visible des recruteurs. Les textes sont prêts.", "/profil?section=linkedin"),
         _tache("bases", "histoires", "Écrire ta présentation et trois histoires", "Elles servent dans tous les entretiens.", "/entrainement?mode=histoires", int(s.get(Reglage, "presentation") is not None) + min(3, histoires_pretes), 4),
-        _tache("reseau", "pl300", "Passer la certification PL-300", "Elle montre ton niveau sur Power BI à quelqu'un qui ne peut pas voir tes rapports clients."
+        _tache("reseau", "pl300", "Passer la certification PL-300", "Elle montre ton niveau sur Power BI à quelqu'un qui ne peut pas voir tes rapports."
                + (f" Prévue : {pl300.date}." if pl300 and pl300.en_cours and pl300.date else ""), "https://learn.microsoft.com/fr-fr/credentials/certifications/data-analyst-associate/", int(pl300 is not None and not pl300.en_cours)),
         _tache("reseau", "portfolio", "Mettre ton portfolio en ligne", "Tremplin prépare la page à partir de ton profil. Il te reste à ajouter une image et à la publier.", "/profil?section=portfolio", int(bool(p.identite.site.strip()))),
         _tache("reseau", "contacts", "Contacter des personnes dans dix entreprises", "Les messages sont prêts sur la fiche de chaque entreprise.", "/entreprises", sum(x in ("contactee", "echange") for x in suivies), 10),
-        _tache("reseau", "spontanees", "Envoyer cinq candidatures spontanées", "Aux entreprises que tu suis et qui n'ont pas encore d'offre pour la rentrée.", "/entreprises", sum(c.spontanee for c in envoyees), 5),
+        _tache("reseau", "spontanees", "Envoyer cinq candidatures spontanées", "Aux entreprises que tu suis et qui n'ont pas encore d'offre pour toi.", "/entreprises", sum(c.spontanee for c in envoyees), 5),
         _tache("reseau", "simulations", "Faire quatre simulations d'entretien", "Une par semaine suffit.", "/entrainement?mode=simulation", len(entretien.simulations(s)), 4),
         _tache("reseau", "employeur", f"Demander à {chez} si un poste est possible après ton contrat", "Même si tu veux partir : une proposition te donne un point de comparaison pour négocier."),
         _tache("reseau", "recommandation", "Demander une recommandation à ton responsable", "Deux ou trois phrases sur LinkedIn, à propos d'un projet précis. Propose un brouillon."),
@@ -241,7 +241,7 @@ def commencer(s: Session) -> None:
 def resume(s: Session) -> dict[str, Any]:
     p = construire(s)
     ph = next(x for x in p["phases"] if x["cle"] == p["phase"])
-    return {"phase": ph["nom"], "faites": ph["faites"], "total": ph["total"], "fin": ph["fin"], "prochaines": [{k: t[k] for k in ("id", "titre", "lien", "echeance")} for t in p["prochaines"]], "mois": p["disponible"]["mois"], "disponible": p["disponible"]["dire"]}
+    return {"phase": ph["nom"], "faites": ph["faites"], "total": ph["total"], "fin": ph["fin"], "prochaines": [{k: t[k] for k in ("id", "titre", "lien", "echeance")} for t in p["prochaines"]], "mois": p["disponible"]["mois"], "disponible": p["disponible"]["dire"], "dite": p["disponible"]["dite"]}
 
 
 def prevenir(s: Session, aujourd_hui: date | None = None) -> int:

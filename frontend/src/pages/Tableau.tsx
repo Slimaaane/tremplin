@@ -59,7 +59,7 @@ export default function PageTableau() {
               </Carte>
             )}
             <Carte titre="Mon plan" action={<span className="doux petit">{t.plan.faites} sur {t.plan.total}</span>}>
-              <p className="petit"><span className="fort">{t.plan.phase}</span> <span className="doux">jusqu'au {jour(t.plan.fin)}, disponible en {t.plan.disponible}.</span></p>
+              <p className="petit"><span className="fort">{t.plan.phase}</span> <span className="doux">jusqu'au {jour(t.plan.fin)}{t.plan.dite && `, disponible en ${t.plan.disponible}`}.</span></p>
               <ul className="pile s petit" style={{ margin: '10px 0 12px' }}>{t.plan.prochaines.filter((x) => x.id !== 'questionnaire' || t.questionnaire.faites >= t.questionnaire.total).map((x) => <li key={x.id}>{x.lien && !/^https?:/.test(x.lien) ? <Link to={x.lien}>{x.titre}</Link> : x.titre}{x.echeance && <span className="doux">, avant le {jour(x.echeance)}</span>}</li>)}</ul>
               <Link className="bouton s" to="/plan">Voir le plan</Link>
             </Carte>

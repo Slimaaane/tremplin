@@ -102,7 +102,7 @@ function Recherche({ d, envoyer }: { d: Etat; envoyer: Envoyer }) {
           <Champ libelle="Ton objectif, brut par an" aide="Le haut de la fourchette que tu annonces."><Saisie inputMode="numeric" placeholder="42 000" valeur={r.salaire_cible ? r.salaire_cible.toLocaleString('fr') : ''} enregistrer={(v) => mettre({ salaire_cible: argent(v) })} /></Champ>
         </div>
         <div className="superpose">
-          <div className={r.salaire_min || r.salaire_cible ? 'cache' : ''}><Bandeau action={<Bouton petit onClick={() => mettre({ salaire_min: 38000, salaire_cible: 42000 })}>Reprendre</Bouton>}>Point de départ raisonnable pour un premier CDI à Paris après deux ans d'alternance : 38&nbsp;000 à 42&nbsp;000&nbsp;€.</Bandeau></div>
+          <div className={r.salaire_min || r.salaire_cible ? 'cache' : ''}><Bandeau action={<Bouton petit onClick={() => mettre({ salaire_min: 38000, salaire_cible: 42000 })}>Reprendre</Bouton>}>Un point de départ pour un premier CDI à Paris après une alternance : 38&nbsp;000 à 42&nbsp;000&nbsp;€. À ajuster selon ta ville et ton expérience.</Bandeau></div>
           <div className={r.salaire_min || r.salaire_cible ? '' : 'cache'}><Bandeau icone={FileText}><span className="doux">Dans les formulaires : </span>{r.phrase_salaire || '…'}</Bandeau></div>
         </div>
         <div><h3 style={{ marginBottom: 8 }}>Ce qui se pratique avec 0 à 2 ans d'expérience</h3><Reperes d={d} /></div>
@@ -286,7 +286,7 @@ function Preuves({ d, envoyer }: { d: Etat; envoyer: Envoyer }) {
           <div className="rang serre">{libres.map((x) => <Bouton key={x.nom} petit icone={Plus} title={x.note} onClick={() => ajouter(x.nom, x.organisme)}>{x.nom}</Bouton>)}</div>
         </div>
         <div className="rang"><input style={{ width: 'auto', minWidth: 220 }} className="etire" placeholder="Une autre certification" aria-label="Une autre certification" value={autre} onChange={(e) => setAutre(e.target.value)} /><Bouton icone={Plus} disabled={!autre.trim()} onClick={() => { void ajouter(autre.trim(), ''); setAutre('') }}>Ajouter</Bouton></div>
-        {!liste.length && <p className="doux petit">Aucune ? La PL-300 est l'examen Microsoft de Power BI, ton outil principal. Tu as jusqu'à septembre 2027 pour la passer.</p>}
+        {!liste.length && <p className="doux petit">Aucune ? Si tu travailles avec Power BI, la PL-300 est l'examen de Microsoft sur cet outil.</p>}
       </div>
     </Carte>
     <Carte titre="Ton anglais">
