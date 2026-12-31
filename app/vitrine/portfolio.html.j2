@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="{{ langue }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if apercu %}
+<base target="_blank">
+{% endif %}
+<title>{{ nom }}{% if metier %}, {{ metier }}{% endif %}</title>
+<meta name="description" content="{{ intro|truncate(155) }}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ nom }}{% if metier %}, {{ metier }}{% endif %}">
+<meta property="og:description" content="{{ intro|truncate(155) }}">
+<style>
+@font-face { font-family: Titre; src: url(data:font/woff2;base64,{{ polices.titre }}) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Texte; src: url(data:font/woff2;base64,{{ polices.texte }}) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --fond: #ffffff; --encre: #15202b; --doux: #556272; --trait: #dce3e9; --etudes: #b9c5d1; --accent: {{ clair }}; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --fond: #10161d; --encre: #e8edf2; --doux: #a0aebc; --trait: #2b3643; --etudes: #4a5a6b; --accent: {{ sombre }}; } }
+* { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.6 Texte, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.page { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+h1, h2, h3 { font-family: Titre, Texte, system-ui, sans-serif; margin: 0; text-wrap: balance; }
+p, ul, dl, figure { margin: 0; }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.saut { position: absolute; left: -999px; }
+.saut:focus { left: 20px; top: 12px; }
+.doux { color: var(--doux); }
+
+.tete { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 56px; align-items: end; padding-block: clamp(48px, 10vw, 104px) clamp(36px, 6vw, 60px); }
+h1 { font-size: clamp(2.5rem, 7.4vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
+.metier { font: 600 clamp(1.15rem, 2.6vw, 1.5rem)/1.3 Titre, Texte, sans-serif; color: var(--accent); margin-top: 14px; }
+.intro { grid-column: 1; max-width: 62ch; font-size: 1.1rem; }
+.contact { grid-column: 2; grid-row: 1 / span 2; align-self: end; list-style: none; padding: 0; display: grid; gap: 6px; text-align: right; }
+.contact .dispo { color: var(--doux); }
+
+.frise { border-block: 1px solid var(--trait); padding-block: 26px 30px; }
+.axe { position: relative; padding-top: 28px; }
+.axe i { position: absolute; top: 0; height: 13px; width: 1px; background: var(--trait); }
+.axe b { position: absolute; top: 0; padding-left: 7px; font-weight: 400; font-size: .76rem; line-height: 1; color: var(--doux); font-variant-numeric: tabular-nums; }
+.voie { position: relative; height: 82px; }
+.voie .barre { position: absolute; top: 0; height: 7px; border-radius: 2px; background: var(--etudes); min-width: 5px; }
+.voie.travail .barre { background: var(--accent); }
+.voie .nom { position: absolute; top: 15px; padding-right: 14px; font-size: .82rem; line-height: 1.32; }
+.voie .nom span { display: block; color: var(--doux); }
+.voie.travail { height: 66px; }
+.liste { list-style: none; padding: 0; }
+
+section { padding-block: clamp(44px, 7vw, 76px) 0; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); font-weight: 680; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 26px; }
+.bloc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 18px 48px; border-top: 1px solid var(--trait); padding-block: 34px 44px; }
+h3 { font-size: 1.32rem; font-weight: 650; letter-spacing: -.018em; line-height: 1.22; }
+.bloc header p { margin-top: 6px; color: var(--doux); }
+.bloc header .outils { margin-top: 14px; font-size: .92rem; }
+.corps { display: grid; gap: 18px; justify-items: start; }
+.corps ul { padding-left: 1.05em; display: grid; gap: 9px; max-width: 66ch; }
+.corps li::marker { color: var(--accent); }
+.question { font-size: 1.16rem; line-height: 1.5; max-width: 58ch; font-weight: 500; }
+.etiquette { display: block; font-size: .84rem; font-weight: 500; line-height: 1.5; color: var(--doux); }
+.resultat { max-width: 62ch; }
+figure { width: 100%; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--trait); border-radius: 6px; }
+figcaption { margin-top: 8px; font-size: .86rem; color: var(--doux); }
+
+.groupes { border-top: 1px solid var(--trait); }
+.groupes div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 48px; padding-block: 12px; border-bottom: 1px solid var(--trait); }
+.groupes dt { font-weight: 600; }
+.groupes dd { margin: 0; color: var(--doux); }
+
+footer { margin-top: clamp(56px, 9vw, 96px); border-top: 1px solid var(--trait); padding-block: 26px 48px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  html { font-size: 16px; }
+  .tete { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .contact { grid-column: 1; grid-row: auto; text-align: left; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .contact .dispo { flex-basis: 100%; }
+  .bloc, .groupes div { grid-template-columns: minmax(0, 1fr); }
+  .axe { display: none; }
+  .parcours.invisible { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+  .parcours h3 { font-size: 1rem; margin: 18px 0 4px; }
+  .parcours h3:first-child { margin-top: 0; }
+  .parcours li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding-block: 5px; }
+}
+@media print {
+  html { font-size: 12px; }
+  .bloc, .groupes div { break-inside: avoid; }
+  .tete { padding-block: 0 20px; }
+  section { padding-top: 28px; }
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#projets">{{ mots.aller }}</a>
+<div class="page">
+  <header class="tete">
+    <div>
+      <h1>{{ nom }}</h1>
+      {% if metier %}
+      <p class="metier">{{ metier }}</p>
+      {% endif %}
+    </div>
+    {% if intro %}
+    <p class="intro">{{ intro }}</p>
+    {% endif %}
+    {% if liens or disponibilite %}
+    <ul class="contact">
+      {% if disponibilite %}
+      <li class="dispo">{{ disponibilite }}</li>
+      {% endif %}
+      {% for nom_lien, lien in liens %}
+      <li><a href="{{ lien }}">{{ nom_lien }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  {% if frise %}
+  <div class="frise">
+    <div class="axe" aria-hidden="true">
+      {% for a in frise.annees %}
+      <i style="left:{{ a.gauche }}%"></i><b style="left:{{ a.gauche }}%">{{ a.nom }}</b>
+      {% endfor %}
+      {% for cle, classe in (("etudes", "voie"), ("entreprise", "voie travail")) %}
+      {% if frise.lignes[cle] %}
+      <div class="{{ classe }}">
+        {% for x in frise.lignes[cle] %}
+        <span class="barre" style="left:{{ x.gauche }}%;width:calc({{ x.largeur }}% - 3px)"></span>
+        <span class="nom" style="left:{{ x.gauche }}%;width:{{ [x.place, 100 - x.gauche]|min }}%">{{ x.nom }}<span>{{ x.ou }}</span></span>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="parcours invisible">
+      {% for cle in ("entreprise", "etudes") %}
+      {% if frise.lignes[cle] %}
+      <h3>{{ mots[cle] }}</h3>
+      <ul class="liste">
+        {% for x in frise.lignes[cle]|reverse %}
+        <li><span class="doux">{{ x.periode }}</span> <span>{{ x.nom }}{% if x.ou %}, {{ x.ou }}{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <main>
+    {% if projets %}
+    <section id="projets">
+      <h2>{{ mots.projets }}</h2>
+      {% for x in projets %}
+      <article class="bloc">
+        <header>
+          <h3>{{ x.nom }}</h3>
+          {% if x.contexte %}
+          <p>{{ x.contexte|first|upper }}{{ x.contexte[1:] }}</p>
+          {% endif %}
+          {% if x.outils %}
+          <p class="outils">{{ x.outils }}</p>
+          {% endif %}
+          {% if x.lien %}
+          <p class="outils"><a href="{{ x.lien }}">{{ mots.code }}<span class="invisible"> {{ x.nom }}</span></a></p>
+          {% endif %}
+        </header>
+        <div class="corps">
+          {% if x.question %}
+          <p class="question"><span class="etiquette">{{ mots.question }}</span>{{ x.question }}</p>
+          {% endif %}
+          {% if x.image %}
+          <figure><img src="{{ x.image }}" width="{{ x.taille[0] }}" height="{{ x.taille[1] }}" loading="lazy" alt="{{ x.legende or (mots.capture ~ ' ' ~ x.nom) }}">{% if x.legende %}<figcaption>{{ x.legende }}</figcaption>{% endif %}</figure>
+          {% endif %}
+          <ul>
+            {% for y in x.points %}
+            <li>{{ y }}</li>
+            {% endfor %}
+          </ul>
+          {% if x.resultat %}
+          <p class="resultat"><span class="etiquette">{{ mots.resultat }}</span>{{ x.resultat }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if experiences %}
+    <section>
+      <h2>{{ mots.entreprise }}</h2>
+      {% for x in experiences %}
+      <article class="bloc">
+        <header>
+          <h3>{{ x.poste }}</h3>
+          <p>{{ x.ou }}<br>{{ x.periode }}</p>
+        </header>
+        <div class="corps">
+          <ul>
+            {% for y in x.points %}
+            <li>{{ y }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if groupes %}
+    <section>
+      <h2>{{ mots.outils }}</h2>
+      <dl class="groupes">
+        {% for nom_groupe, noms in groupes %}
+        <div><dt>{{ nom_groupe }}</dt><dd>{{ noms|join(", ") }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <span>{{ nom }}{% if disponibilite %}<span class="doux">, {{ disponibilite|lower }}</span>{% endif %}</span>
+    {% if liens %}
+    <ul>
+      {% for nom_lien, lien in liens %}
+      <li><a href="{{ lien }}">{{ nom_lien }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+((* extends "_base.tex.j2" *))
+((* block reglages *))
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\color{secondaire}\raisebox{0.18ex}{\scriptsize$\bullet$}},leftmargin=1.4em,labelsep=0.6em,topsep=2pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
+((* endblock *))
+((* block corps *))
+\fontsize{(((taille)))}{(((interligne)))}\selectfont
+
+%%% Expéditeur
+{\fontsize{17}{20}\selectfont\bfseries\color{principale}(((lettre.prenom))) (((lettre.nom)))}\par\vspace{3pt}
+((* for ligne in lettre.contacts *))((* for c in ligne *))((* if not loop.first *))\hspace{0.5em}{\color{secondaire}\textbar}\hspace{0.5em}((* endif *))\mbox{((* if c.url *))\href{(((c.url|lien)))}{(((c.texte)))}((* else *))(((c.texte)))((* endif *))}((* endfor *))\par((* endfor *))
+
+\vspace{5pt}{\color{secondaire}\hrule height 0.9pt}\vspace{22pt}
+
+%%% Destinataire et date
+((* if lettre.destinataire *))
+\hspace*{0.56\textwidth}\begin{minipage}{0.44\textwidth}\raggedright
+((* for l in lettre.destinataire *))
+(((l)))\par
+((* endfor *))
+\end{minipage}\par\vspace{14pt}
+((* endif *))
+(((lettre.lieu_date)))\par\vspace{16pt}
+
+{\bfseries\color{principale}(((lettre.objet)))}\par\vspace{14pt}
+
+%%% Corps
+(((lettre.salutation)))\par\vspace{9pt}
+((* for bloc in lettre.blocs *))
+((* if bloc.liste *))
+\begin{points}
+((* for p in bloc.liste *))
+\item (((p)))
+((* endfor *))
+\end{points}\vspace{9pt}
+((* else *))
+(((bloc.texte)))\par\vspace{9pt}
+((* endif *))
+((* endfor *))
+(((lettre.politesse)))\par\vspace{22pt}
+(((lettre.prenom))) (((lettre.nom)))
+((* endblock *))

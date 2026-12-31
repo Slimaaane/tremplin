@@ -1,0 +1,53 @@
+((* extends "_base.tex.j2" *))
+((* block reglages *))
+\newlength{\marge}\setlength{\marge}{2.75cm}
+\newcommand{\titreSection}[1]{\vspace{\espace}\vspace{7.5pt}\hspace*{\marge}\hspace{0.35cm}{\fontsize{11.5}{13}\selectfont\bfseries\color{secondaire}#1\strut}\par\vspace{1.5pt}}
+\newcommand{\ligne}[2]{\begin{minipage}[t]{\marge}\raggedleft\leavevmode\footnotesize\color{principale}\strut #1\end{minipage}\hspace{0.35cm}\begin{minipage}[t]{\dimexpr\textwidth-\marge-0.35cm\relax}\raggedright\leavevmode\strut #2\end{minipage}\par}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\color{secondaire}\textendash},leftmargin=1em,labelsep=0.45em,topsep=1pt,itemsep=0.7pt,parsep=0pt,partopsep=0pt}
+((* endblock *))
+((* block corps *))
+\fontsize{(((taille)))}{(((interligne)))}\selectfont
+
+%%% En-tête
+\begin{minipage}[t]{0.55\textwidth}
+{\fontsize{23}{26}\selectfont\color{principale}(((cv.prenom))) \textbf{(((cv.nom)))}}\par\vspace{4pt}
+{\fontsize{12}{14.5}\selectfont\color{secondaire}(((cv.titre)))}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\raggedleft\fontsize{9}{12.6}\selectfont
+((* for ligne in cv.contacts *))((* for c in ligne *))
+((* if c.url *))\href{(((c.url|lien)))}{(((c.texte)))}((* else *))(((c.texte)))((* endif *))\ \icone(((c.icone|brut))){}\par
+((* endfor *))((* endfor *))
+\end{minipage}\par
+\vspace{6pt}{\color{secondaire}\hrule height 1.6pt}\vspace{6pt}
+((* if cv.accroche *))
+(((cv.accroche)))\par\vspace{3pt}
+((* endif *))
+
+((* for section in cv.sections *))
+\titreSection{(((section.titre)))}
+((* if section.type == "competences" or section.type == "langues" *))
+((* for g in section.lignes *))
+\ligne{(((g.libelle)))}{(((g.elements|join(", "))))}((* if not loop.last *))\vspace{1.6pt}((* endif *))
+
+((* endfor *))
+((* elif section.type == "formations" *))
+((* for e in section.lignes *))
+\ligne{(((e.dates_courtes or e.dates)))}{\textbf{((* if e.lien *))\avecLien{(((e.lien|lien)))}{(((e.titre)))}((* else *))(((e.titre)))((* endif *))}((* if e.sous_titre *)), (((e.sous_titre)))((* endif *))}((* if not loop.last *))\vspace{1.8pt}((* endif *))
+
+((* endfor *))
+((* else *))
+((* for e in section.lignes *))
+\ligne{(((e.dates_courtes)))}{\textbf{\color{principale}((* if e.lien *))\avecLien{(((e.lien|lien)))}{(((e.titre)))}((* else *))(((e.titre)))((* endif *))}((* if e.sous_titre *)), {\color{secondaire}(((e.sous_titre)))}((* endif *))
+((* if section.type == "projets" *))\hfill{\footnotesize\itshape\color{secondaire}(((e.dates)))}((* endif *))
+((* if e.points *))
+\begin{points}
+((* for p in e.points *))
+\item (((p)))
+((* endfor *))
+\end{points}((* endif *))}((* if not loop.last *))\vspace{4.5pt}\vspace{0.35\espace}((* endif *))
+
+((* endfor *))
+((* endif *))
+((* endfor *))
+((* endblock *))

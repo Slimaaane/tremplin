@@ -1,0 +1,46 @@
+((* extends "_base.tex.j2" *))
+((* block reglages *))
+\newcommand{\titreSection}[1]{\vspace{\espace}\vspace{6pt}{\fontsize{10.5}{12.5}\selectfont\bfseries\color{black}\MakeUppercase{#1}\strut}\par\vspace{-0.5pt}{\color{black}\hrule height 0.5pt}\vspace{4pt}}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\textbullet},leftmargin=1.2em,labelsep=0.5em,topsep=1pt,itemsep=0.7pt,parsep=0pt,partopsep=0pt}
+((* endblock *))
+((* block corps *))
+\fontsize{(((taille)))}{(((interligne)))}\selectfont\color{black}
+
+%%% En-tête
+{\fontsize{18}{21}\selectfont\bfseries (((cv.prenom))) (((cv.nom)))}\par\vspace{2pt}
+{\fontsize{11.5}{14}\selectfont (((cv.titre)))}\par\vspace{3pt}
+((* for ligne in cv.contacts *))((* for c in ligne *))((* if not loop.first *)), ((* endif *))\mbox{((* if c.url *))\href{(((c.url|lien)))}{(((c.texte)))}((* else *))(((c.texte)))((* endif *))}((* endfor *))\par
+((* endfor *))
+((* if cv.accroche *))
+\vspace{5pt}(((cv.accroche)))\par
+((* endif *))
+
+((* for section in cv.sections *))
+\titreSection{(((section.titre)))}
+((* if section.type == "competences" or section.type == "langues" *))
+((* for g in section.lignes *))
+\textbf{(((g.libelle)))}\ \ (((g.elements|join(", "))))\par((* if not loop.last *))\vspace{1.2pt}((* endif *))
+
+((* endfor *))
+((* elif section.type == "formations" *))
+((* for e in section.lignes *))
+\textbf{((* if e.lien *))\href{(((e.lien|lien)))}{(((e.titre)))}((* else *))(((e.titre)))((* endif *))}((* if e.sous_titre *)), (((e.sous_titre)))((* endif *))\hfill{}(((e.dates)))\par((* if not loop.last *))\vspace{1.8pt}((* endif *))
+
+((* endfor *))
+((* else *))
+((* for e in section.lignes *))
+\textbf{((* if e.lien *))\href{(((e.lien|lien)))}{(((e.titre)))}((* else *))(((e.titre)))((* endif *))}((* if e.sous_titre *)), (((e.sous_titre)))((* endif *))\hfill{}(((e.dates)))\par
+((* if e.points *))
+\begin{points}
+((* for p in e.points *))
+\item (((p)))
+((* endfor *))
+\end{points}
+((* endif *))
+((* if not loop.last *))\vspace{3pt}\vspace{0.35\espace}((* endif *))
+
+((* endfor *))
+((* endif *))
+((* endfor *))
+((* endblock *))

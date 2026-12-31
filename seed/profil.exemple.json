@@ -1,0 +1,382 @@
+{
+  "identite": {
+    "prenom": "Camille",
+    "nom": "Exemple",
+    "telephone": "06 00 00 00 00",
+    "email": "camille@example.com",
+    "linkedin": "linkedin.com/in/camille-exemple",
+    "github": "github.com/camille-exemple",
+    "site": "",
+    "ville": "Lyon (69)",
+    "permis": "Permis B"
+  },
+  "situation": {
+    "fr": "data analyst en alternance chez Orbite depuis octobre 2025, en parallèle de mon master Data",
+    "en": "a data analyst on a work-study contract at Orbite, alongside my Master's in Data"
+  },
+  "accroches": [
+    {
+      "id": "data_analyst",
+      "familles": [
+        "data_analyst",
+        "business_analyst",
+        "analytics_engineer",
+        "data_engineer",
+        "autre_data"
+      ],
+      "titre": {
+        "fr": "Data Analyst",
+        "en": "Data Analyst"
+      },
+      "texte": {
+        "fr": "Data analyst en alternance et étudiant en master Data. Je prépare les données avec SQL et Python, puis je les rends lisibles dans Power BI.",
+        "en": "Data analyst on a work-study contract and Master's student in Data. I prepare data with SQL and Python, then make it readable in Power BI."
+      }
+    },
+    {
+      "id": "bi",
+      "familles": [
+        "bi"
+      ],
+      "titre": {
+        "fr": "Développeur BI",
+        "en": "BI Developer"
+      },
+      "texte": {
+        "fr": "Data analyst Power BI en alternance. Je construis des modèles en étoile, des mesures DAX et des tableaux de bord suivis chaque semaine par les équipes.",
+        "en": "Power BI data analyst on a work-study contract. I build star schemas, DAX measures and dashboards that teams follow every week."
+      }
+    }
+  ],
+  "groupes": [
+    {
+      "cle": "bi",
+      "libelle": {
+        "fr": "BI & visualisation",
+        "en": "BI & visualisation"
+      }
+    },
+    {
+      "cle": "langages",
+      "libelle": {
+        "fr": "Langages",
+        "en": "Languages"
+      }
+    },
+    {
+      "cle": "bdd",
+      "libelle": {
+        "fr": "Bases de données",
+        "en": "Databases"
+      }
+    },
+    {
+      "cle": "data_eng",
+      "libelle": {
+        "fr": "Data engineering",
+        "en": "Data engineering"
+      }
+    },
+    {
+      "cle": "ia",
+      "libelle": {
+        "fr": "Statistiques & IA",
+        "en": "Statistics & AI"
+      }
+    },
+    {
+      "cle": "dev",
+      "libelle": {
+        "fr": "Développement",
+        "en": "Development"
+      }
+    },
+    {
+      "cle": "outils",
+      "libelle": {
+        "fr": "Outils & méthode",
+        "en": "Tools & methods"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "nom": "Power BI",
+      "groupe": "bi",
+      "niveau": 3
+    },
+    {
+      "nom": "DAX",
+      "groupe": "bi",
+      "niveau": 3
+    },
+    {
+      "nom": "Modélisation en étoile",
+      "groupe": "bi",
+      "niveau": 3,
+      "nom_en": "Star schema modelling"
+    },
+    {
+      "nom": "Streamlit",
+      "groupe": "bi",
+      "niveau": 2
+    },
+    {
+      "nom": "SQL",
+      "groupe": "langages",
+      "niveau": 3
+    },
+    {
+      "nom": "Python",
+      "groupe": "langages",
+      "niveau": 3
+    },
+    {
+      "nom": "PostgreSQL",
+      "groupe": "bdd",
+      "niveau": 3
+    },
+    {
+      "nom": "ETL/ELT",
+      "groupe": "data_eng",
+      "niveau": 2
+    },
+    {
+      "nom": "Airflow",
+      "groupe": "data_eng",
+      "niveau": 2
+    },
+    {
+      "nom": "Pandas",
+      "groupe": "ia",
+      "niveau": 3
+    },
+    {
+      "nom": "Statistiques",
+      "groupe": "ia",
+      "niveau": 2,
+      "nom_en": "Statistics"
+    },
+    {
+      "nom": "Git/GitHub",
+      "groupe": "outils",
+      "niveau": 3
+    },
+    {
+      "nom": "Docker",
+      "groupe": "outils",
+      "niveau": 2
+    }
+  ],
+  "experiences": [
+    {
+      "id": "orbite",
+      "poste": {
+        "fr": "Data Analyst, alternance",
+        "en": "Data Analyst, work-study"
+      },
+      "entreprise": "Orbite",
+      "lieu": "Lyon",
+      "debut": "2025-10",
+      "fin": "",
+      "points": [
+        {
+          "id": "or_ventes",
+          "fr": "Tableau de bord Power BI des ventes, suivi chaque semaine par 4 équipes",
+          "en": "Power BI sales dashboard, followed every week by 4 teams",
+          "tags": [
+            "Power BI",
+            "Tableaux de bord",
+            "Reporting"
+          ]
+        },
+        {
+          "id": "or_modele",
+          "fr": "Modèle en étoile et mesures DAX partagés entre 3 rapports",
+          "en": "Star schema and DAX measures shared by 3 reports",
+          "tags": [
+            "DAX",
+            "Schéma en étoile",
+            "Modélisation de données"
+          ]
+        },
+        {
+          "id": "or_sql",
+          "fr": "Contrôles de qualité quotidiens en SQL sur PostgreSQL",
+          "en": "Daily data quality checks in SQL on PostgreSQL",
+          "tags": [
+            "SQL",
+            "PostgreSQL",
+            "Qualité des données"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brume",
+      "poste": {
+        "fr": "Assistant data, stage",
+        "en": "Data Assistant, internship"
+      },
+      "entreprise": "Brume",
+      "lieu": "Grenoble",
+      "debut": "2024-04",
+      "fin": "2024-07",
+      "points": [
+        {
+          "id": "br_csv",
+          "fr": "Nettoyage de fichiers clients avec Pandas",
+          "en": "Cleaning of customer files with Pandas",
+          "tags": [
+            "Python",
+            "Pandas / NumPy",
+            "Qualité des données"
+          ]
+        }
+      ]
+    }
+  ],
+  "projets": [
+    {
+      "id": "velos",
+      "nom": {
+        "fr": "Vélos en libre-service",
+        "en": "Bike sharing"
+      },
+      "stack": "Python, Airflow, PostgreSQL, Streamlit",
+      "familles": [
+        "data_analyst",
+        "data_engineer",
+        "analytics_engineer"
+      ],
+      "points": [
+        {
+          "id": "ve_pipe",
+          "fr": "Collecte horaire de l'open data de la ville, orchestrée avec Airflow",
+          "en": "Hourly collection of the city's open data, orchestrated with Airflow",
+          "tags": [
+            "Airflow",
+            "Pipelines de données",
+            "ETL / ELT",
+            "Python"
+          ]
+        },
+        {
+          "id": "ve_app",
+          "fr": "Application Streamlit qui montre les stations vides par heure",
+          "en": "Streamlit app showing empty stations by hour",
+          "tags": [
+            "Streamlit",
+            "Data visualisation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loyers",
+      "nom": {
+        "fr": "Loyers et quartiers",
+        "en": "Rents and districts"
+      },
+      "stack": "SQL, Power BI",
+      "familles": [
+        "bi",
+        "data_analyst"
+      ],
+      "points": [
+        {
+          "id": "lo_bi",
+          "fr": "Rapport Power BI sur les loyers de 9 arrondissements",
+          "en": "Power BI report on rents across 9 districts",
+          "tags": [
+            "Power BI",
+            "SQL",
+            "Data visualisation"
+          ]
+        }
+      ]
+    }
+  ],
+  "formations": [
+    {
+      "id": "master",
+      "diplome": {
+        "fr": "Master Data (2e année)",
+        "en": "Master's in Data (final year)"
+      },
+      "etablissement": "Université Exemple",
+      "lieu": "Lyon",
+      "debut": "2025",
+      "fin": "2027"
+    },
+    {
+      "id": "licence",
+      "diplome": {
+        "fr": "Licence Informatique",
+        "en": "Bachelor's degree in Computer Science"
+      },
+      "etablissement": "Université Exemple",
+      "lieu": "Lyon",
+      "debut": "2022",
+      "fin": "2025"
+    }
+  ],
+  "langues": [
+    {
+      "nom": {
+        "fr": "Français",
+        "en": "French"
+      },
+      "niveau": {
+        "fr": "langue maternelle",
+        "en": "native"
+      }
+    },
+    {
+      "nom": {
+        "fr": "Anglais",
+        "en": "English"
+      },
+      "niveau": {
+        "fr": "B2",
+        "en": "B2"
+      }
+    }
+  ],
+  "interets": {
+    "fr": "Escalade, photo",
+    "en": "Climbing, photography"
+  },
+  "reponses": [
+    {
+      "id": "presentation",
+      "question": "Présentation en 3 phrases",
+      "reponse": ""
+    },
+    {
+      "id": "disponibilite",
+      "question": "Date de disponibilité",
+      "reponse": ""
+    },
+    {
+      "id": "salaire",
+      "question": "Prétentions salariales",
+      "reponse": ""
+    },
+    {
+      "id": "mobilite",
+      "question": "Mobilité et permis",
+      "reponse": ""
+    },
+    {
+      "id": "anglais",
+      "question": "Niveau d'anglais",
+      "reponse": ""
+    },
+    {
+      "id": "outils",
+      "question": "Outils BI maîtrisés",
+      "reponse": ""
+    }
+  ]
+}

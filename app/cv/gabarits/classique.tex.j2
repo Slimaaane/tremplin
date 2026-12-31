@@ -1,0 +1,79 @@
+((* extends "_base.tex.j2" *))
+((* block reglages *))
+\fontsize{(((taille)))}{(((interligne)))}\selectfont
+\newcommand{\titreSection}[1]{\vspace{\espace}\vspace{5pt}{\fontsize{11.5}{13}\selectfont\bfseries\color{principale}#1\strut}\par{\color{secondaire}\hrule height 0.9pt}\vspace{4.5pt}}
+\newcommand{\entree}[3]{{\bfseries\color{principale}#1}\ifx&#2&\else{\color{secondaire}\itshape\ \ #2}\fi\hfill{\itshape\color{secondaire}#3}\par}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\color{secondaire}\raisebox{0.18ex}{\scriptsize$\bullet$}},leftmargin=1.25em,labelsep=0.55em,topsep=1.2pt,itemsep=0.8pt,parsep=0pt,partopsep=0pt}
+((* endblock *))
+((* block corps *))
+\fontsize{(((taille)))}{(((interligne)))}\selectfont
+
+%%% En-tête
+\begin{center}
+{\fontsize{19}{22}\selectfont\bfseries\color{principale}(((cv.nom))) (((cv.prenom)))}\par\vspace{3pt}
+{\fontsize{11.5}{14}\selectfont\itshape\color{secondaire}(((cv.titre)))}\par\vspace{4pt}
+((* for ligne in cv.contacts *))
+((* for c in ligne *))((* if not loop.first *))\hspace{0.5em}{\color{secondaire}\textbar}\hspace{0.5em}((* endif *))\mbox{\icone(((c.icone|brut))){}((* if c.url *))\href{(((c.url|lien)))}{(((c.texte)))}((* else *))(((c.texte)))((* endif *))}((* endfor *))\par((* if not loop.last *))\vspace{1.5pt}((* endif *))
+
+((* endfor *))
+((* if cv.accroche *))
+\vspace{7pt}\begin{minipage}{0.96\textwidth}\centering (((cv.accroche)))\end{minipage}\par
+((* endif *))
+\end{center}
+\vspace{-6pt}
+
+((* for section in cv.sections *))
+((* if section.type == "competences" *))
+%%% Compétences
+\titreSection{(((section.titre)))}
+\begin{tabularx}{\textwidth}{@{}p{3.7cm}@{\hspace{0.3cm}}>{\raggedright\arraybackslash}X@{}}
+((* for g in section.lignes *))
+\leavevmode{\bfseries\color{principale}(((g.libelle)))} & (((g.elements|join(", ")))) \\[1.6pt]
+((* endfor *))
+\end{tabularx}\par\vspace{-3pt}
+((* elif section.type == "experiences" *))
+%%% Expériences
+\titreSection{(((section.titre)))}
+((* for e in section.lignes *))
+\entree{(((e.titre)))}{(((e.sous_titre)))}{(((e.dates)))}
+((* if e.points *))
+\begin{points}
+((* for p in e.points *))
+\item (((p)))
+((* endfor *))
+\end{points}
+((* endif *))
+((* if not loop.last *))\vspace{3.5pt}\vspace{0.35\espace}((* endif *))
+
+((* endfor *))
+((* elif section.type == "projets" *))
+%%% Projets
+\titreSection{(((section.titre)))}
+((* for e in section.lignes *))
+\entree{((* if e.lien *))\avecLien{(((e.lien|lien)))}{(((e.titre)))}((* else *))(((e.titre)))((* endif *))}{}{(((e.dates)))}
+\begin{points}
+((* for p in e.points *))
+\item (((p)))
+((* endfor *))
+\end{points}
+((* if not loop.last *))\vspace{3.5pt}\vspace{0.35\espace}((* endif *))
+
+((* endfor *))
+((* elif section.type == "formations" *))
+%%% Formation
+\titreSection{(((section.titre)))}
+((* for e in section.lignes *))
+{\bfseries\color{principale}((* if e.lien *))\avecLien{(((e.lien|lien)))}{(((e.titre)))}((* else *))(((e.titre)))((* endif *))}\ \ (((e.sous_titre)))\hfill{\itshape\color{secondaire}(((e.dates)))}\par((* if not loop.last *))\vspace{2.5pt}((* endif *))
+
+((* endfor *))
+((* elif section.type == "langues" *))
+%%% Langues et centres d'intérêt
+\titreSection{(((section.titre)))}
+((* for l in section.lignes *))
+{\bfseries\color{principale}(((l.libelle)))}\ \ (((l.elements|join(", "))))\par((* if not loop.last *))\vspace{2pt}((* endif *))
+
+((* endfor *))
+((* endif *))
+((* endfor *))
+((* endblock *))

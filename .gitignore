@@ -1,0 +1,15 @@
+# Tes données : candidatures, messages, documents, coordonnées
+donnees/
+seed/profil.json
+
+# Installé par installer.sh
+.venv/
+outils/
+node_modules/
+frontend/dist/
+
+# Caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

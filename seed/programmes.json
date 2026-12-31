@@ -1,0 +1,74 @@
+{
+  "releve_le": "2026-12-29",
+  "programmes": [
+    {
+      "id": "louis-vuitton-horizons-2027",
+      "entreprise": "Louis Vuitton",
+      "nom": "HORIZONS Graduate Program, édition Product",
+      "url": "https://www.lvmh.com/fr/nous-rejoindre/nos-offres/LVM34729",
+      "ouvre": "2026-12-07",
+      "ferme": "2027-01-17",
+      "cadre": "CDI à Paris, début le 1er septembre 2027, 18 à 24 mois de rotations",
+      "etapes": ["Candidature en ligne jusqu'au 17 janvier", "Devoir de motivation et étude de cas à rendre avant le 22 janvier", "Tests en ligne du 6 au 26 février", "Entretiens du 1er mars au 9 avril", "Journée d'évaluation le 27 avril"],
+      "conditions": ["Master européen ou équivalent", "Deux ans d'expérience au plus après le diplôme, alternance non comptée", "Anglais courant", "CV d'une seule page"],
+      "attention": "Le programme est centré sur le produit et le retail, pas sur la data. Vérifie aussi que ton contrat d'alternance se termine avant le 1er septembre."
+    },
+    {
+      "id": "orange-graduate-2027",
+      "entreprise": "Orange",
+      "nom": "Orange Graduate Program 2027",
+      "url": "https://orange.jobs/fr/fr/etudiant/orange-graduate-program",
+      "ouvre": "2027-01-18",
+      "ferme": "2027-03-15",
+      "cadre": "Plusieurs domaines, dont la data et l'IA",
+      "etapes": ["Candidature et tests du 18 janvier au 15 mars", "Entretien avec le recrutement", "Journée d'évaluation", "Rencontre avec les décideurs et les managers"],
+      "conditions": ["Diplôme obtenu en 2026, ou Master 2 obtenu au cours des trois dernières années", "18 mois d'expérience au plus, hors stages et alternance", "Anglais courant"],
+      "attention": "La page parle de diplômes déjà obtenus. Le tien arrive à la rentrée 2027 : demande au recrutement si ta promotion est acceptée, sinon vise la session suivante."
+    },
+    {
+      "id": "bnp-paribas-cib-tech",
+      "entreprise": "BNP Paribas",
+      "nom": "Graduate Programme Tech & Fonctions, CIB",
+      "url": "https://group.bnpparibas/emploi-carriere/toutes-offres-emploi/graduate-programme-cdi/transformation-numerique-data",
+      "ouvre": null,
+      "ferme": null,
+      "cadre": "CDI en région parisienne, rentrée de septembre 2027, 18 mois d'immersion",
+      "etapes": ["Une annonce par métier : business analyst, développement IA et IT, data science"],
+      "conditions": ["Diplôme obtenu depuis moins de deux ans", "24 mois d'expérience au plus, hors stages et alternance", "SQL et un langage de programmation"],
+      "attention": "Le 14 décembre, l'annonce Business Analyst était déjà marquée pourvue. L'annonce Data Scientist de la promotion précédente était parue vers février : regarde la page chaque mois."
+    },
+    {
+      "id": "societe-generale-graduate",
+      "entreprise": "Société Générale",
+      "nom": "Programmes jeunes diplômés",
+      "url": "https://careers.societegenerale.com/en/students-graduates/graduate-programmes/graduate-programme-global-banking-advisory",
+      "ouvre": null,
+      "ferme": null,
+      "cadre": "24 mois à Paris, trois rotations de huit mois",
+      "etapes": ["Candidatures à l'automne : la fenêtre 2026 a duré deux semaines en novembre, selon un site de suivi"],
+      "conditions": ["À lire sur la page officielle"],
+      "attention": "Le programme décrit porte sur la finance et le conseil. Pour la data, regarde plutôt les offres en CDI de la banque."
+    }
+  ],
+  "a_surveiller": [
+    {"entreprise": "Capgemini", "url": "https://careers.capgemini.com", "note": "Capgemini Invent a publié le 5 octobre 2026 un CDI Consultant Data & IA ouvert aux jeunes diplômés, à Issy-les-Moulineaux."},
+    {"entreprise": "Crédit Agricole", "url": "https://groupecreditagricole.jobs", "note": "Banque, assurance et LCL. Chaque annonce indique l'expérience attendue, par exemple 0 à 2 ans."},
+    {"entreprise": "AXA", "url": "https://recrutement.axa.fr", "note": "Postes de data analyst à Nanterre, Puteaux et Paris."},
+    {"entreprise": "SNCF", "url": "https://emploi.sncf.com", "note": "Des postes de data analyst paraissent à Saint-Denis, chez Transilien entre autres."},
+    {"entreprise": "La Poste", "url": "https://www.laposterecrute.fr", "note": "Colissimo cherchait un data analyst Power BI à Paris en juin 2026, avec trois ans d'expérience."},
+    {"entreprise": "Carrefour", "url": "https://recrute.carrefour.fr/domaines/data-e-commerce-digital-si/", "note": "Rubrique data du siège, à Massy. Un poste de data analyst affichait 39 858 à 45 155 € brut par an."},
+    {"entreprise": "Engie", "url": "https://jobs.engie.com", "note": "Le groupe et ses filiales, dont GRDF à Saint-Denis."},
+    {"entreprise": "EDF", "url": "https://www.edf.fr/edf-recrute/nos-metiers/decouvrez-les-metiers-du-groupe-edf/rejoignez-nos-equipes-de-l-it-de-la-data-et-du-numerique/ingenieure-ingenieur-data-scientist-ou-data-analyst", "note": "Page consacrée aux métiers de data scientist et de data analyst."},
+    {"entreprise": "RATP", "url": "https://ratp.wd3.myworkdayjobs.com/RATP_Externe", "note": "Site de recrutement externe du groupe."},
+    {"entreprise": "Deloitte", "url": "https://fina.wd103.myworkdayjobs.com/DeloitteRecrute", "note": "Conseil et audit."},
+    {"entreprise": "onepoint", "url": "https://onepoint.wd3.myworkdayjobs.com/OnepointFR", "note": "Conseil et technologie."},
+    {"entreprise": "Sanofi", "url": "https://sanofi.wd3.myworkdayjobs.com/SanofiCareers", "note": "Pharmacie."},
+    {"entreprise": "Renault", "url": "https://alliancewd.wd3.myworkdayjobs.com/renault-group-careers", "note": "Automobile."},
+    {"entreprise": "Valeo", "url": "https://valeo.wd3.myworkdayjobs.com/valeo_jobs", "note": "Équipements automobiles."},
+    {"entreprise": "Air Liquide", "url": "https://airliquidehr.wd3.myworkdayjobs.com/airliquideexternalcareer", "note": "Gaz industriels et médicaux."},
+    {"entreprise": "Pernod Ricard", "url": "https://pernodricard.wd3.myworkdayjobs.com/pernod-ricard", "note": "Vins et spiritueux. Un stage de data analyst à Paris était annoncé pour janvier 2027."},
+    {"entreprise": "Chanel", "url": "https://cc.wd3.myworkdayjobs.com/ChanelCareers", "note": "Luxe."},
+    {"entreprise": "Euronext", "url": "https://hrhub.wd3.myworkdayjobs.com/Euronext_Career_Page", "note": "Bourse, à Paris La Défense."},
+    {"entreprise": "Unibail-Rodamco-Westfield", "url": "https://urw.wd3.myworkdayjobs.com/urw_career_site", "note": "Centres commerciaux."}
+  ]
+}
