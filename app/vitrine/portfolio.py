@@ -1,7 +1,7 @@
 """Portfolio : une page web tirée du profil, en un seul fichier plus tes images.
 
 Elle ne charge rien d'ailleurs, ne contient aucun script et n'affiche ni téléphone ni adresse.
-Tremplin l'écrit sur ton Mac ; c'est toi qui la mets en ligne."""
+Tremplin l'écrit sur ton ordinateur ; c'est toi qui la mets en ligne."""
 
 from __future__ import annotations
 

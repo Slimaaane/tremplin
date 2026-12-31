@@ -1,0 +1,76 @@
+# À chaque envoi, Tremplin est installé et essayé sur un Windows et un Mac neufs.
+name: Essais
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: essais-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installer:
+    name: ${{ matrix.nom }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: Windows, machine: windows-latest, python: .venv/Scripts/python.exe }
+          - { nom: Mac, machine: macos-latest, python: .venv/bin/python }
+    env:
+      PYTHONUTF8: "1"
+      TREMPLIN_SANS_TACHES: "1" # aucune collecte d'offres pendant les essais
+    defaults:
+      run:
+        working-directory: "Dossier d'essai é/tremplin" # espace, accent et apostrophe, comme chez de vraies personnes
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: "Dossier d'essai é/tremplin"
+          persist-credentials: false
+
+      - name: Sans uv, le message dit quoi installer (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          if command -v uv; then echo "uv est déjà là, rien à vérifier"; exit 0; fi
+          if ./Tremplin.bat installer > ../sortie.txt; then echo "l'installation aurait dû s'arrêter"; exit 1; fi
+          cat ../sortie.txt; grep -q "winget install -e --id astral-sh.uv" ../sortie.txt
+
+      - name: Outils (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: winget install -e --id astral-sh.uv --accept-source-agreements --accept-package-agreements --disable-interactivity
+
+      - name: Outils (Mac)
+        if: runner.os == 'macOS'
+        run: brew install uv
+
+      - name: Installation (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: Tremplin.bat installer
+
+      - name: Installation (Mac)
+        if: runner.os == 'macOS'
+        run: ./installer.sh
+
+      - name: Lancement, premier CV et démarrage automatique
+        shell: bash
+        run: ${{ matrix.python }} .github/essai.py
+
+      - name: Tests
+        shell: bash
+        run: ls tests/test_*.py | xargs -P 4 -I{} ${{ matrix.python }} -m pytest --no-header {}
+
+      - name: Journal, en cas d'échec
+        if: failure()
+        shell: bash
+        run: cat donnees/journaux/*.log || true

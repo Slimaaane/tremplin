@@ -40,7 +40,7 @@ export const cache = new QueryClient({
 })
 
 /** Modèles LaTeX disponibles : la liste vient du serveur, jamais recopiée dans une page. */
-export const useGabarits = () => useQuery({ queryKey: ['gabarits'], queryFn: () => api<{ gabarits: { cle: string; nom: string }[]; moteur: boolean }>('/documents/gabarits'), staleTime: Infinity })
+export const useGabarits = () => useQuery({ queryKey: ['gabarits'], queryFn: () => api<{ gabarits: { cle: string; nom: string }[]; moteur: boolean; lanceur: string }>('/documents/gabarits'), staleTime: Infinity })
 
 /** Après une action : relit tout ce que l'écran peut afficher. */
 export function rafraichir(...cles: string[]) {

@@ -182,6 +182,7 @@ export interface Reglages {
 }
 export interface Entreprise { nom: string; type: string; slug: string; actif: boolean }
 export interface ReponseReglages {
+  systeme: { coffre: string; lanceur: string; demarrage: { activer: string; arreter: string }; notifications: string }
   reglages: Reglages; secrets: Record<string, boolean>; noms_secrets: Record<string, string>
   ia: { moteur: string; actif: boolean; modele: string; claude_code: boolean; cle_api: boolean }; latex: boolean; taches: Record<string, string | null>
   familles: { cle: string; nom: string }[]; contrats: string[]; regions: { cle: string; nom: string }[]

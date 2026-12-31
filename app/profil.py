@@ -226,13 +226,13 @@ class Profil(Modele):
 
 def exemple() -> Profil:
     """La personne fictive livrée avec le code."""
-    return Profil.model_validate_json((config.SEED / "profil.exemple.json").read_text())
+    return Profil.model_validate_json((config.SEED / "profil.exemple.json").read_text(encoding="utf-8"))
 
 
 def par_defaut() -> Profil:
     """Ton profil de départ. Sans lui (code copié depuis GitHub, par exemple), une personne fictive prend sa place."""
     fichier = config.SEED / "profil.json"
-    return Profil.model_validate_json(fichier.read_text()) if fichier.exists() else exemple()
+    return Profil.model_validate_json(fichier.read_text(encoding="utf-8")) if fichier.exists() else exemple()
 
 
 def est_exemple(p: Profil) -> bool:

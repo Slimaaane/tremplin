@@ -24,7 +24,7 @@ INTERVALLES = [0, 1, 3, 7, 16, 35]
 
 @lru_cache(maxsize=1)
 def questions() -> list[dict[str, Any]]:
-    connues = json.loads((config.SEED / "questions.json").read_text())
+    connues = json.loads((config.SEED / "questions.json").read_text(encoding="utf-8"))
     for q in connues:
         q["tags"] = [t for t in q["tags"] if t in PAR_NOM]
     return connues
@@ -33,7 +33,7 @@ def questions() -> list[dict[str, Any]]:
 @lru_cache(maxsize=1)
 def dax() -> dict[str, Any]:
     """Exercices de DAX corrigés, sur un petit modèle en étoile. Rien n'est exécuté ici : on écrit, puis on compare."""
-    return json.loads((config.SEED / "dax.json").read_text())
+    return json.loads((config.SEED / "dax.json").read_text(encoding="utf-8"))
 
 
 def cartes(s: Session, theme: str | None = None, competences: set[str] | None = None) -> dict[str, Any]:

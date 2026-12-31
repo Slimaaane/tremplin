@@ -1,7 +1,7 @@
 """IA optionnelle : reformule et rédige à partir du profil, sans jamais décider à la place des règles.
 
 Deux moteurs au choix, désactivés par défaut :
-- claude_code : la commande `claude` déjà installée sur ce Mac, avec ton abonnement ;
+- claude_code : la commande `claude` déjà installée sur cet ordinateur, avec ton abonnement ;
 - api : l'API Claude, facturée à l'usage sur un compte Console.
 Sans moteur, ou en cas d'échec, l'application garde le résultat des règles.
 """
@@ -20,7 +20,7 @@ import anthropic
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy.orm import Session
 
-from . import coffre, garde, reglages
+from . import coffre, garde, reglages, systeme
 from .modeles import Offre
 from .profil import Profil
 
@@ -83,10 +83,11 @@ class ClasseCourriel(BaseModel):
 
 
 def _cli() -> str | None:
-    trouve = shutil.which("claude")
+    # Sous Windows, seul le vrai programme convient : un script .cmd abîmerait les consignes passées en arguments.
+    trouve = shutil.which("claude.exe" if systeme.WINDOWS else "claude")
     if trouve:
         return trouve
-    for chemin in ("~/.local/bin/claude", "/opt/homebrew/bin/claude", "/usr/local/bin/claude"):
+    for chemin in ("~/.local/bin/claude.exe",) if systeme.WINDOWS else ("~/.local/bin/claude", "/opt/homebrew/bin/claude", "/usr/local/bin/claude"):
         complet = os.path.expanduser(chemin)
         if os.access(complet, os.X_OK):
             return complet
@@ -104,15 +105,15 @@ def etat(s: Session) -> dict[str, Any]:
 def _par_cli(consigne: str, demande: str, forme: type[T], modele: str) -> T:
     binaire = _cli()
     if not binaire:
-        raise IndisponibleIA("La commande claude est introuvable sur ce Mac.")
+        raise IndisponibleIA("La commande claude est introuvable sur cet ordinateur.")
     commande = [
         binaire, "-p", "--output-format", "json", "--json-schema", json.dumps(forme.model_json_schema()),
         "--system-prompt", consigne, "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--model", modele,
     ]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDECODE", "CLAUDE_CODE_"))}
-    with tempfile.TemporaryDirectory(prefix="tremplin-ia-") as vide:  # dossier vide : rien à lire ni à modifier
+    with tempfile.TemporaryDirectory(prefix="tremplin-ia-", ignore_cleanup_errors=True) as vide:  # dossier vide : rien à lire ni à modifier
         try:
-            p = subprocess.run(commande, input=demande, cwd=vide, env=env, capture_output=True, text=True, timeout=300)
+            p = subprocess.run(commande, input=demande, cwd=vide, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=300, creationflags=systeme.SANS_FENETRE)
         except subprocess.TimeoutExpired as e:
             raise IndisponibleIA("Claude n'a pas répondu en 5 minutes.") from e
     try:
@@ -124,7 +125,7 @@ def _par_cli(consigne: str, demande: str, forme: type[T], modele: str) -> T:
         reponse = next((x for x in reversed(reponse) if x.get("type") == "result"), {})
     if reponse.get("is_error"):
         if "authenticat" in str(reponse.get("result")).lower():
-            raise IndisponibleIA("Claude Code n'est plus connecté sur ce Mac. Ouvre un terminal et lance : claude auth login")
+            raise IndisponibleIA("Claude Code n'est plus connecté sur cet ordinateur. Ouvre un terminal et lance : claude auth login")
         raise IndisponibleIA(f"Claude Code : {str(reponse.get('result') or 'erreur')[:200]}")
     contenu = reponse.get("structured_output")
     try:

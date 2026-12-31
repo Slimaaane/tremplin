@@ -2,7 +2,7 @@ import type { Profil } from './types'
 
 const favori = (code: string) => 'javascript:' + encodeURIComponent(code)
 
-/** Lit l'annonce affichée et ouvre la page de vérification. Rien n'est envoyé ailleurs que sur ce Mac. */
+/** Lit l'annonce affichée et ouvre la page de vérification. Rien n'est envoyé ailleurs que sur cet ordinateur. */
 export const FAVORI_ENVOYER = favori(`(()=>{
 const lire=q=>{const e=document.querySelector(q);return e?e.innerText.trim():''};
 const texte=h=>new DOMParser().parseFromString(String(h||'').replace(/<\\/(p|li|div|ul|h\\d)>|<br[^>]*>/gi,'\\n$&'),'text/html').body.textContent.trim();

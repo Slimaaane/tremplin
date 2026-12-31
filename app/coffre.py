@@ -1,4 +1,4 @@
-"""Secrets : rangés dans le Trousseau macOS, jamais dans un fichier ni dans la base."""
+"""Secrets : rangés dans le Trousseau de macOS ou le Gestionnaire d'identification de Windows, jamais dans un fichier ni dans la base."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ NOMS = {
     "discord_webhook": "Webhook Discord",
 }
 
-# Les tests utilisent un coffre en mémoire pour ne pas toucher au vrai Trousseau.
+# Les tests utilisent un coffre en mémoire pour ne pas toucher au vrai.
 _memoire: dict[str, str] | None = {} if os.getenv("TREMPLIN_COFFRE") == "memoire" else None
 
 

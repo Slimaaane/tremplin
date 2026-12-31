@@ -360,7 +360,7 @@ def famille(titre: str, competences: list[dict] | None = None) -> str | None:
 
 @lru_cache(maxsize=1)
 def _communes() -> tuple[dict[str, tuple], dict[str, str]]:
-    brut = json.loads((config.SEED / "communes.json").read_text())
+    brut = json.loads((config.SEED / "communes.json").read_text(encoding="utf-8"))
     index: dict[str, tuple] = {}
     for nom, dep, reg, lat, lon, pop in brut["communes"]:  # triées par population : la plus grande gagne
         cle = _cle_ville(nom)
@@ -422,7 +422,7 @@ def _etranger() -> re.Pattern:
 def _petites_communes() -> dict[str, tuple]:
     """Toutes les autres communes de France. Leurs noms sont souvent des mots courants : seulement un nom entier compte."""
     index: dict[str, tuple] = {}
-    for ligne in (config.SEED / "petites_communes.txt").read_text().splitlines():
+    for ligne in (config.SEED / "petites_communes.txt").read_text(encoding="utf-8").splitlines():
         nom, dep, reg, lat, lon = ligne.split("|")
         index.setdefault(_cle_ville(nom), (nom, dep, reg, float(lat), float(lon), 0))
     return index

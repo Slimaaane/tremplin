@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import mimetypes
 import threading
 from contextlib import asynccontextmanager
 from logging.handlers import RotatingFileHandler
@@ -13,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import collecte, config, db, taches
+from . import collecte, config, db, systeme, taches
 from .api import (
     candidatures,
     cibles,
@@ -40,9 +41,13 @@ EN_TETES = [(b"content-security-policy", CSP.encode()), (b"x-content-type-option
             (b"cross-origin-resource-policy", b"same-origin"), (b"x-frame-options", b"SAMEORIGIN")]
 HOTES = {"localhost", "127.0.0.1"}
 
+# Windows lit ces types dans son registre, où un autre logiciel a pu les changer : le navigateur refuserait alors l'interface.
+for _type, _fin in (("text/html", ".html"), ("text/javascript", ".js"), ("text/css", ".css"), ("image/svg+xml", ".svg"), ("font/woff2", ".woff2")):
+    mimetypes.add_type(_type, _fin)
+
 
 class Securite:
-    """L'application n'écoute que sur ce Mac, mais un site ouvert dans le navigateur pourrait
+    """L'application n'écoute que sur cet ordinateur, mais un site ouvert dans le navigateur pourrait
     essayer de lui parler. On vérifie donc l'hôte (contre le DNS rebinding) et l'origine, et
     toute écriture exige un en-tête qu'un autre site ne peut pas ajouter."""
 
@@ -140,6 +145,13 @@ async def _validation(_: Request, e: RequestValidationError) -> JSONResponse:
     return JSONResponse({"erreur": f"Valeur manquante ou invalide : {champs}."}, 422)
 
 
+@app.exception_handler(PermissionError)
+async def _occupe(_: Request, e: PermissionError) -> JSONResponse:
+    """Windows interdit de remplacer un fichier ouvert ailleurs, un PDF dans un lecteur par exemple."""
+    log.warning("Fichier inaccessible : %s", e)
+    return JSONResponse({"erreur": "Un fichier est ouvert dans un autre logiciel. Ferme-le, puis réessaie."}, 409)
+
+
 @app.exception_handler(Exception)
 async def _imprevu(_: Request, e: Exception) -> JSONResponse:
     log.error("Erreur imprévue", exc_info=e)
@@ -174,5 +186,5 @@ def interface(chemin: str):
         return FileResponse(fichier)
     accueil = config.FRONT / "index.html"
     if not accueil.exists():
-        return HTMLResponse("<p>L'interface n'est pas construite. Lance <code>./installer.sh</code>.</p>", 503)
+        return HTMLResponse(f"<p>L'interface n'est pas construite. Ferme Tremplin, puis rouvre-le avec <code>{systeme.TEXTES['lanceur']}</code>.</p>", 503)
     return FileResponse(accueil, headers={"Cache-Control": "no-cache"})

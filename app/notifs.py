@@ -1,11 +1,11 @@
-"""Notifications : dans l'application, sur le Mac, et sur Discord si tu le souhaites."""
+"""Notifications : dans l'application, sur l'ordinateur, et sur Discord si tu le souhaites."""
 
 from __future__ import annotations
 
 import logging
+import os
 import queue
 import subprocess
-import sys
 import threading
 from datetime import timedelta
 from typing import Any
@@ -14,7 +14,7 @@ import httpx
 from sqlalchemy import event, func, select
 from sqlalchemy.orm import Session
 
-from . import coffre, reglages
+from . import coffre, reglages, systeme
 from .config import iso, maintenant
 from .modeles import Notification
 
@@ -74,20 +74,43 @@ def creer(s: Session, genre: str, titre: str, texte: str = "", lien: str = "", n
 
 def _exterieur(n: dict[str, Any], options: dict[str, Any]) -> None:
     if options.get("macos"):
-        sur_mac(n["titre"], n["texte"])
+        sur_ordinateur(n["titre"], n["texte"])
     if options.get("discord"):
         sur_discord(n)
 
 
-def sur_mac(titre: str, texte: str) -> None:
-    if sys.platform != "darwin" or coffre._memoire is not None:
+_MAC = 'on run argv\ndisplay notification (item 2 of argv) with title "Tremplin" subtitle (item 1 of argv)\nend run'
+_WINDOWS = "; ".join((
+    "$ErrorActionPreference = 'Stop'",
+    "[void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]",
+    "$x = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)",
+    "$t = $x.GetElementsByTagName('text')",
+    "[void]$t.Item(0).AppendChild($x.CreateTextNode($env:TREMPLIN_TITRE))",
+    "[void]$t.Item(1).AppendChild($x.CreateTextNode($env:TREMPLIN_TEXTE))",
+    r"$qui = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'",
+    "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($qui).Show([Windows.UI.Notifications.ToastNotification]::new($x))",
+))
+
+
+def _commande(titre: str, texte: str) -> tuple[list[str], dict[str, str] | None] | None:
+    """Les textes passent en arguments ou par l'environnement : rien n'est interprété comme du script."""
+    if systeme.MAC:
+        return ["osascript", "-e", _MAC, titre[:120], texte[:200]], None
+    if systeme.WINDOWS:
+        return ["powershell", "-NoProfile", "-NonInteractive", "-Command", _WINDOWS], {**os.environ, "TREMPLIN_TITRE": f"Tremplin : {titre[:120]}", "TREMPLIN_TEXTE": texte[:200]}
+    return None
+
+
+def sur_ordinateur(titre: str, texte: str) -> None:
+    commande = _commande(titre, texte)
+    if not commande or coffre._memoire is not None:
         return
-    # Les textes passent en arguments : rien n'est interprété comme du script.
-    script = 'on run argv\ndisplay notification (item 2 of argv) with title "Tremplin" subtitle (item 1 of argv)\nend run'
     try:
-        subprocess.run(["osascript", "-e", script, titre[:120], texte[:200]], capture_output=True, timeout=10)
+        p = subprocess.run(commande[0], env=commande[1], capture_output=True, timeout=20, creationflags=systeme.SANS_FENETRE)
+        if p.returncode:
+            log.info("Notification refusée par le système : %s", p.stderr.decode("utf-8", "replace").strip()[:300])
     except (OSError, subprocess.TimeoutExpired):
-        log.info("Notification macOS non affichée")
+        log.info("Notification non affichée par le système")
 
 
 def sur_discord(n: dict[str, Any]) -> str | None:

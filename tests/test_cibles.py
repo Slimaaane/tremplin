@@ -132,7 +132,7 @@ def test_agenda_et_liens_croises(api):
 
 def test_reperes_complets():
     """Chaque programme a une adresse officielle, des dates lisibles et une mise en garde."""
-    d = json.loads((config.SEED / "programmes.json").read_text())
+    d = json.loads((config.SEED / "programmes.json").read_text(encoding="utf-8"))
     assert date.fromisoformat(d["releve_le"])
     assert len({p["id"] for p in d["programmes"]}) == len(d["programmes"])
     for p in d["programmes"]:

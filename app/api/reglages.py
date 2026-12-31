@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from .. import analyse, coffre, collecte, ia, notifs, profil, questionnaire, reglages, taches
+from .. import analyse, coffre, collecte, ia, notifs, profil, questionnaire, reglages, systeme, taches
 from ..competences import REFERENTIEL
 from ..config import iso, maintenant
 from ..cv import latex
@@ -82,7 +82,7 @@ def vider(s: Seule) -> dict[str, Any]:
 def lire(s: S) -> dict[str, Any]:
     regl = reglages.tout(s)
     return {
-        "reglages": regl, "secrets": coffre.etat(), "noms_secrets": coffre.NOMS, "ia": ia.etat(s), "latex": bool(latex.moteur()), "taches": taches.prochaines(),
+        "reglages": regl, "secrets": coffre.etat(), "noms_secrets": coffre.NOMS, "ia": ia.etat(s), "latex": bool(latex.moteur()), "taches": taches.prochaines(), "systeme": systeme.TEXTES,
         "familles": [{"cle": k, "nom": v} for k, v in analyse.FAMILLES.items()], "contrats": ["CDI", "CDD", "Freelance", "Alternance", "Stage"],
         "regions": [{"cle": k, "nom": v} for k, v in sorted(analyse._communes()[1].items(), key=lambda x: x[1])],
     }
@@ -157,7 +157,7 @@ class Canal(BaseModel):
 def tester(s: S, c: Canal) -> dict[str, Any]:
     n = {"titre": "Notification de test", "texte": "Tout fonctionne.", "niveau": "succes"}
     if c.canal == "macos":
-        notifs.sur_mac(n["titre"], n["texte"])
+        notifs.sur_ordinateur(n["titre"], n["texte"])
         return {"ok": True}
     if c.canal == "discord":
         erreur = notifs.sur_discord(n)

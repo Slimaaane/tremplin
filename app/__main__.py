@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import socket
+import sys
 import threading
 import time
 import urllib.request
@@ -48,6 +50,8 @@ def _preparer_latex() -> None:
 
 
 def principal() -> None:
+    if sys.stdout is None or sys.stderr is None:  # démarrage automatique sous Windows : il n'y a pas de fenêtre où écrire
+        sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
     options = argparse.ArgumentParser(prog="tremplin", description="Ton poste de pilotage pour la recherche d'emploi.")
     options.add_argument("--sans-navigateur", action="store_true", help="ne pas ouvrir le navigateur")
     options.add_argument("--preparer-latex", action="store_true", help="télécharger ce dont les modèles LaTeX ont besoin, puis quitter")
@@ -64,7 +68,7 @@ def principal() -> None:
         return
     if not choix.sans_navigateur:
         threading.Thread(target=_ouvrir_quand_pret, args=(adresse, config.PORT), daemon=True).start()
-    print(f"Tremplin démarre sur {adresse}\nPour l'arrêter : Ctrl + C dans cette fenêtre.")
+    print(f"Tremplin démarre sur {adresse}\nPour l'arrêter : ferme cette fenêtre, ou Ctrl + C.")
     uvicorn.run("app.main:app", host=config.HOTE, port=config.PORT, log_level="warning", timeout_graceful_shutdown=2, server_header=False)
 
 

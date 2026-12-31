@@ -32,17 +32,17 @@ function useBrouillon<K extends Cle>(regl: Reglages, cle: K) {
 }
 async function rafraichirTout() { rafraichir('reglages', 'offres', 'offre', 'tableau', 'marche', 'courriels'); await new Promise((r) => setTimeout(r, 120)) }
 
-/** Champ secret : la valeur part au Trousseau et ne revient jamais dans la page. */
+/** Champ secret : la valeur part dans le coffre du système et ne revient jamais dans la page. */
 function Secret({ nom, r, aide }: { nom: string; r: ReponseReglages; aide?: ReactNode }) {
   const [v, setV] = useState('')
   const { occupe, lancer } = useAction()
   const la = r.secrets[nom]
-  const envoyer = () => lancer('secret', async () => { await api(`/secrets/${nom}`, { methode: 'PUT', corps: { valeur: v } }); setV(''); rafraichir('reglages') }, 'Enregistré dans le Trousseau du Mac.')
+  const envoyer = () => lancer('secret', async () => { await api(`/secrets/${nom}`, { methode: 'PUT', corps: { valeur: v } }); setV(''); rafraichir('reglages') }, `Enregistré dans le ${r.systeme.coffre}.`)
   return (
     <Champ libelle={r.noms_secrets[nom]} aide={aide}>
       <div className="rang fixe">
         <input type="password" autoComplete="off" value={v} placeholder={la ? 'Enregistré. Saisis une nouvelle valeur pour la remplacer.' : ''} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && v && envoyer()} />
-        {v ? <Bouton icone={KeyRound} occupe={!!occupe} onClick={envoyer}>Enregistrer</Bouton> : la ? <><Pastille ton="vert" icone={Check}>Enregistré</Pastille><Bouton icone={Trash2} nom={`Effacer : ${r.noms_secrets[nom]}`} onClick={() => lancer('secret', async () => { await api(`/secrets/${nom}`, { methode: 'DELETE' }); rafraichir('reglages') }, 'Effacé du Trousseau.')} /></> : null}
+        {v ? <Bouton icone={KeyRound} occupe={!!occupe} onClick={envoyer}>Enregistrer</Bouton> : la ? <><Pastille ton="vert" icone={Check}>Enregistré</Pastille><Bouton icone={Trash2} nom={`Effacer : ${r.noms_secrets[nom]}`} onClick={() => lancer('secret', async () => { await api(`/secrets/${nom}`, { methode: 'DELETE' }); rafraichir('reglages') }, `Effacé du ${r.systeme.coffre}.`)} /></> : null}
       </div>
     </Champ>
   )
@@ -169,7 +169,7 @@ function Courriel({ r }: { r: ReponseReglages }) {
         {test && <Bandeau ton={test.ok ? 'vert' : 'orange'}><div>{test.lecture ? `Lecture : ${test.lecture}` : 'Lecture : tout va bien.'}</div><div>{test.envoi ? `Envoi : ${test.envoi}` : 'Envoi : tout va bien.'}</div></Bandeau>}
       </div></Carte>
       <Alertes actif={v.alertes} changer={(alertes) => poser({ alertes })} />
-      <Carte titre="Ce que Tremplin fait de tes messages"><ul className="pile s puces"><li>Il ouvre ta boîte en lecture seule : rien n'est marqué comme lu, déplacé ou supprimé.</li><li>Il garde seulement les messages liés à une candidature, sur ce Mac. D'une alerte, il ne garde que les offres.</li><li>Ton mot de passe est dans le Trousseau macOS, pas dans un fichier.</li><li>Aucun e-mail ne part sans que tu cliques sur « Envoyer maintenant ».</li></ul>
+      <Carte titre="Ce que Tremplin fait de tes messages"><ul className="pile s puces"><li>Il ouvre ta boîte en lecture seule : rien n'est marqué comme lu, déplacé ou supprimé.</li><li>Il garde seulement les messages liés à une candidature, sur cet ordinateur. D'une alerte, il ne garde que les offres.</li><li>Ton mot de passe est dans le {r.systeme.coffre}, pas dans un fichier.</li><li>Aucun e-mail ne part sans que tu cliques sur « Envoyer maintenant ».</li></ul>
         <div className="formulaire" style={{ marginTop: 18 }}><div className="colonnes"><Champ libelle="Relever toutes les (minutes)"><input type="number" min={3} max={240} value={v.intervalle_min} onChange={(e) => poser({ intervalle_min: Number(e.target.value) })} /></Champ><Champ libelle="Premier relevé, jours en arrière"><input type="number" min={1} max={180} value={v.historique_jours} onChange={(e) => poser({ historique_jours: Number(e.target.value) })} /></Champ></div>
           <Interrupteur actif={v.maj_auto} changer={(maj_auto) => poser({ maj_auto })} libelle="Mettre à jour les statuts sans me demander" aide="Seulement quand la lecture du message est sûre. Sinon, Tremplin te pose la question dans Réponses." /></div>
       </Carte>
@@ -190,10 +190,10 @@ function Notifs({ r }: { r: ReponseReglages }) {
   const tester = (canal: string, ok: string) => lancer(canal, () => api('/notifications/tester', { corps: { canal } }), ok)
   return (
     <Carte titre="Comment te prévenir"><div className="pile" style={{ gap: 20 }}>
-      <div className="rang fixe haut"><div className="etire"><Interrupteur actif={v.macos} changer={(macos) => enregistrer({ macos })} libelle="Notifications du Mac" aide="Réponse reçue, offre au-dessus de ton seuil, relance à faire, entretien demain." /></div><Bouton petit occupe={occupe === 'macos'} onClick={() => tester('macos', "Envoyée. Si rien ne s'affiche, autorise « Éditeur de script » dans Réglages Système, Notifications.")}>Tester</Bouton></div>
+      <div className="rang fixe haut"><div className="etire"><Interrupteur actif={v.macos} changer={(macos) => enregistrer({ macos })} libelle="Notifications de l'ordinateur" aide="Réponse reçue, offre au-dessus de ton seuil, relance à faire, entretien demain." /></div><Bouton petit occupe={occupe === 'macos'} onClick={() => tester('macos', `Envoyée. Si rien ne s'affiche, ${r.systeme.notifications}.`)}>Tester</Bouton></div>
       <div className="pile"><div className="rang fixe haut"><div className="etire"><Interrupteur actif={v.discord} changer={(discord) => enregistrer({ discord })} libelle="Discord, pour les recevoir sur ton téléphone" aide="Dans ton serveur : Paramètres du salon, Intégrations, Webhooks, Nouveau, puis copie l'adresse." /></div><Bouton petit occupe={occupe === 'discord'} disabled={!r.secrets.discord_webhook} onClick={() => tester('discord', 'Message envoyé sur Discord.')}>Tester</Bouton></div>{v.discord && <div style={{ paddingLeft: 47 }}><Secret nom="discord_webhook" r={r} /></div>}</div>
       <div className="rang fixe haut"><div className="etire"><Interrupteur actif={v.resume_mail} changer={(resume_mail) => enregistrer({ resume_mail })} desactive={!r.secrets.courriel_mdp} libelle="Résumé du matin par e-mail" aide={r.secrets.courriel_mdp ? 'Les nouvelles offres et ce que tu as à faire, envoyés à ta propre adresse.' : "Connecte d'abord ta boîte mail."} /></div>{v.resume_mail && <><input type="time" aria-label="Heure du résumé" style={{ width: 'auto' }} defaultValue={v.heure_resume} onBlur={(e) => e.target.value !== v.heure_resume && enregistrer({ heure_resume: e.target.value })} /><Bouton petit occupe={occupe === 'resume'} onClick={() => tester('resume', "Résumé envoyé à ton adresse.")}>Tester</Bouton></>}</div>
-      <p className="doux petit" style={{ maxWidth: '72ch' }}>Tremplin te prévient tant qu'il tourne, même si cette page est fermée. Pour qu'il démarre avec ta session, lance <span className="mono">./demarrage-auto.sh activer</span> dans son dossier. Pour arrêter : <span className="mono">./demarrage-auto.sh desactiver</span>.</p>
+      <p className="doux petit" style={{ maxWidth: '72ch' }}>Tremplin te prévient tant qu'il tourne, même si cette page est fermée. Pour qu'il démarre avec ta session, lance <span className="mono">{r.systeme.demarrage.activer}</span> dans son dossier. Pour arrêter : <span className="mono">{r.systeme.demarrage.arreter}</span>.</p>
     </div></Carte>
   )
 }
@@ -201,13 +201,13 @@ function Notifs({ r }: { r: ReponseReglages }) {
 function Ia({ r }: { r: ReponseReglages }) {
   const { v, enregistrer } = useBrouillon(r.reglages, 'ia')
   const choix: [string, string, ReactNode, boolean][] = [
-    ['aucun', 'Sans IA', 'Les CV, les lettres et les fiches sont construits par des règles. Gratuit, immédiat, rien ne sort du Mac.', true],
-    ['claude_code', 'Claude Code, déjà sur ce Mac', <>Utilise l'abonnement Claude connecté dans le terminal. Si la connexion a expiré : <span className="mono">claude auth login</span>.</>, r.ia.claude_code],
+    ['aucun', 'Sans IA', 'Les CV, les lettres et les fiches sont construits par des règles. Gratuit, immédiat, rien ne sort de ton ordinateur.', true],
+    ['claude_code', 'Claude Code, déjà installé', <>Utilise l'abonnement Claude connecté dans le terminal. Si la connexion a expiré : <span className="mono">claude auth login</span>.</>, r.ia.claude_code],
     ['api', 'API Claude', 'Facturée à l’usage sur la Console Anthropic. Colle ta clé ci-dessous, ou connecte-toi avec l’outil ant.', true],
   ]
   return (
     <>
-      <Carte titre="Reformuler avec l'IA"><div className="pile">{choix.map(([k, nom, aide, possible]) => <label key={k} className="case"><input type="radio" name="moteur" checked={v.moteur === k} disabled={!possible} onChange={() => enregistrer({ moteur: k })} /><span><b>{nom}</b>{!possible && ' (introuvable sur ce Mac)'}<small className="petit">{aide}</small></span></label>)}</div>
+      <Carte titre="Reformuler avec l'IA"><div className="pile">{choix.map(([k, nom, aide, possible]) => <label key={k} className="case"><input type="radio" name="moteur" checked={v.moteur === k} disabled={!possible} onChange={() => enregistrer({ moteur: k })} /><span><b>{nom}</b>{!possible && ' (introuvable sur cet ordinateur)'}<small className="petit">{aide}</small></span></label>)}</div>
         {v.moteur === 'api' && <div style={{ marginTop: 16 }}><Secret nom="anthropic_cle" r={r} aide={<>Se crée sur <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">platform.claude.com</a>. Le modèle utilisé conserve les échanges 30 jours.</>} /></div>}
       </Carte>
       {v.moteur !== 'aucun' && <><Carte titre="Tes réponses aux recruteurs"><Interrupteur actif={v.courriels} changer={(courriels) => enregistrer({ courriels })} libelle="Demander à l'IA de lire les réponses ambiguës" aide="Le texte de ces messages est alors envoyé à Claude. Désactivé, seules les règles locales les lisent." /></Carte>
@@ -227,7 +227,7 @@ function Donnees({ r }: { r: ReponseReglages }) {
       <Carte titre="État"><ul className="pile s">
         <li className="rang serre">{r.latex ? <Check size={16} style={{ color: 'var(--vert)' }} /> : <CircleAlert size={16} style={{ color: 'var(--rouge)' }} />}Moteur LaTeX {r.latex ? 'installé' : 'absent'}</li>
         <li className="rang serre">{Object.values(r.taches).some(Boolean) ? <Check size={16} style={{ color: 'var(--vert)' }} /> : <CircleAlert size={16} style={{ color: 'var(--orange)' }} />}Tâches de fond {Object.values(r.taches).some(Boolean) ? 'actives tant que Tremplin tourne' : 'arrêtées'}</li>
-        <li className="rang serre"><Check size={16} style={{ color: 'var(--vert)' }} />Accessible seulement depuis ce Mac</li>
+        <li className="rang serre"><Check size={16} style={{ color: 'var(--vert)' }} />Accessible seulement depuis cet ordinateur</li>
       </ul></Carte>
     </>
   )

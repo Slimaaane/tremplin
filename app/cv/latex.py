@@ -16,13 +16,15 @@ from pathlib import Path
 import jinja2
 import pypdfium2 as pdfium
 
-from .. import config
+from .. import config, systeme
 
 GABARITS = {
     "classique": "Classique, le style de ton CV actuel",
     "moderne": "Moderne, dates en marge",
     "sobre": "Sobre, noir et blanc, sans icône",
 }
+# Le strict nécessaire arrive au moteur, jamais une clé. Les six derniers servent à Windows, qui en a besoin pour le réseau et les fichiers.
+ENVIRONNEMENT = ("PATH", "HOME", "SystemRoot", "TEMP", "TMP", "USERPROFILE", "APPDATA", "LOCALAPPDATA")
 _compilations = threading.Semaphore(2)
 _pdfium = threading.Lock()  # PDFium ne supporte pas les appels simultanés
 
@@ -116,26 +118,26 @@ class Resultat:
 
 
 def moteur() -> str | None:
-    local = config.OUTILS / "tectonic"
+    local = config.OUTILS / ("tectonic.exe" if systeme.WINDOWS else "tectonic")
     return str(local) if local.exists() else shutil.which("tectonic")
 
 
 def compiler(source: str) -> Resultat:
     binaire = moteur()
     if not binaire:
-        raise ErreurLatex("Le moteur LaTeX n'est pas installé. Lance ./installer.sh dans le dossier du projet.")
-    env = {"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", ""), "TECTONIC_UNTRUSTED_MODE": "1"}
+        raise ErreurLatex(f"Le moteur LaTeX est absent. Ferme Tremplin, puis rouvre-le avec {systeme.TEXTES['lanceur']} : il l'installe tout seul.")
+    env = {k: os.environ[k] for k in ENVIRONNEMENT if k in os.environ} | {"TECTONIC_UNTRUSTED_MODE": "1"}
     if binaire.startswith(str(config.OUTILS)):
         env["TECTONIC_CACHE_DIR"] = str(config.OUTILS / "cache-latex")
-    with _compilations, tempfile.TemporaryDirectory(prefix="tremplin-") as dossier:
+    with _compilations, tempfile.TemporaryDirectory(prefix="tremplin-", ignore_cleanup_errors=True) as dossier:
         d = Path(dossier)
         (d / "doc.tex").write_text(source, encoding="utf-8")
         commande = [binaire, "-X", "compile", "doc.tex", "--outdir", ".", "--untrusted", "--keep-logs", "--reruns", "0"]
         try:
-            p = subprocess.run(commande, cwd=d, env=env, capture_output=True, text=True, timeout=240, errors="replace")
+            p = subprocess.run(commande, cwd=d, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=240, creationflags=systeme.SANS_FENETRE)
         except subprocess.TimeoutExpired as e:
             raise ErreurLatex("La compilation dure trop longtemps (4 min). Vérifie ta connexion : le premier CV télécharge les paquets LaTeX.") from e
-        journal = (d / "doc.log").read_text(errors="replace") if (d / "doc.log").exists() else ""
+        journal = (d / "doc.log").read_text(encoding="utf-8", errors="replace") if (d / "doc.log").exists() else ""
         if p.returncode != 0 or not (d / "doc.pdf").exists():
             message, ligne = _lire_erreur(p.stderr, journal)
             raise ErreurLatex(message, (p.stderr + "\n" + journal)[-6000:], ligne)

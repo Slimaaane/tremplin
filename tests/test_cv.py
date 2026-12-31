@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app import analyse, documents, garde
+from app import analyse, documents, garde, systeme
 from app import profil as profil_
 from app.competences import extraire
 from app.cv import latex, lettre
@@ -17,15 +17,14 @@ def test_echappement():
     assert latex.echapper("Bravo 🎉 « ici »") == "Bravo  «~ici~»"
 
 
-def test_latex_ne_lit_pas_les_fichiers_du_mac():
-    source = r"\documentclass{article}\begin{document}\input{/etc/hosts}\immediate\write18{touch /tmp/tremplin-pirate}\end{document}"
+def test_latex_ne_lit_pas_les_fichiers_de_l_ordinateur(tmp_path):
+    hosts, pirate = "C:/Windows/System32/drivers/etc/hosts" if systeme.WINDOWS else "/etc/hosts", tmp_path / "pirate"
+    source = rf"\documentclass{{article}}\begin{{document}}\input{{{hosts}}}\immediate\write18{{echo x > {pirate.as_posix()}}}\end{{document}}"
     try:
         assert "localhost" not in latex.texte(latex.compiler(source).pdf)
     except latex.ErreurLatex:
         pass
-    import os
-
-    assert not os.path.exists("/tmp/tremplin-pirate")
+    assert not pirate.exists()
 
 
 @pytest.mark.parametrize("corps,attendu", [
@@ -139,7 +138,7 @@ def test_la_disponibilite_vient_du_profil(s, exemple):
 
 def test_profil_d_exemple(tmp_path, monkeypatch):
     """Le code partagé sans tes coordonnées démarre quand même, avec une personne fictive."""
-    (tmp_path / "profil.exemple.json").write_text((profil_.config.SEED / "profil.exemple.json").read_text())
+    (tmp_path / "profil.exemple.json").write_bytes((profil_.config.SEED / "profil.exemple.json").read_bytes())
     monkeypatch.setattr(profil_.config, "SEED", tmp_path)
     p = profil_.par_defaut()
     assert p.identite.email == "camille@example.com"

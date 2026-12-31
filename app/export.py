@@ -185,7 +185,7 @@ def sauvegarder(garder: int = 10) -> str:
 
 
 def archive() -> bytes:
-    """Tout ce qui t'appartient : base et documents (sans les mots de passe, qui restent dans le Trousseau)."""
+    """Tout ce qui t'appartient : base et documents (sans les mots de passe, qui restent dans le coffre du système)."""
     nom = sauvegarder()
     tampon = io.BytesIO()
     with zipfile.ZipFile(tampon, "w", zipfile.ZIP_DEFLATED) as z:

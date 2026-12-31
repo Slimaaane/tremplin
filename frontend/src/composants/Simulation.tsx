@@ -49,7 +49,7 @@ function useMicro(actif: boolean) {
   return { url, refus, debut, couper, oublier }
 }
 
-/** Voix française installée sur le Mac. Les voix en ligne sont écartées : la question ne sort pas d'ici. */
+/** Voix française installée sur l'ordinateur. Les voix en ligne sont écartées : la question ne sort pas d'ici. */
 function useVoixLocale() {
   const [voix, setVoix] = useState<SpeechSynthesisVoice | null>(null)
   useEffect(() => {
@@ -180,7 +180,7 @@ export function Simulation() {
           <div className="grille deux" role="group" aria-label="Type d'entretien" style={{ gap: 8 }}>{GENRES.map((g) => <button key={g.cle} type="button" aria-pressed={genre === g.cle} className={`theme ${genre === g.cle ? 'choisi' : ''}`} style={{ borderColor: genre === g.cle ? undefined : 'var(--bord)', alignContent: 'start' }} onClick={() => setGenre(g.cle)}><span className="etire"><span className="fort">{g.nom}</span><span className="doux petit" style={{ display: 'block' }}>{g.texte}</span></span></button>)}</div>
           {ouvertes.length > 0 && <Champ libelle="Pour un poste précis" aide="Les questions techniques suivront ce que l'annonce demande."><select value={pour} onChange={(e) => setParams((p) => { if (e.target.value) p.set('candidature', e.target.value); else p.delete('candidature'); return p }, { replace: true })}><option value="">Non, selon mon profil</option>{ouvertes.map((c) => <option key={c.id} value={c.id}>{c.poste}, {c.entreprise}</option>)}</select></Champ>}
           <Interrupteur actif={micro} changer={setMicro} libelle="M'enregistrer pour me réécouter" aide="Le son reste dans cette page : il n'est ni gardé, ni envoyé, et il disparaît à la question suivante." />
-          <Interrupteur actif={lire && !!voix} changer={setLire} desactive={!voix} libelle="Lire les questions à voix haute" aide={voix ? `Avec la voix ${voix.name.split(' (')[0]}, installée sur ton Mac.` : 'Aucune voix française installée sur ce Mac : réglages Accessibilité, Contenu énoncé.'} />
+          <Interrupteur actif={lire && !!voix} changer={setLire} desactive={!voix} libelle="Lire les questions à voix haute" aide={voix ? `Avec la voix ${voix.name.split(' (')[0]}, installée sur ton ordinateur.` : 'Aucune voix française sur cet ordinateur. Ajoute-en une dans ses réglages : Contenu énoncé sur Mac, Voix sur Windows.'} />
           <div><Bouton variante="plein" icone={Play} occupe={occupe === 'serie'} onClick={commencer}>Commencer</Bouton></div>
         </div>
       </Carte>

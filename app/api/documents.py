@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .. import documents
+from .. import documents, systeme
 from ..cv import latex
 from ..modeles import Candidature, Document, Offre
 from .commun import S, trouver
@@ -44,7 +44,7 @@ def lister(s: S, type: str | None = None, offre_id: int | None = None) -> list[d
 
 @routeur.get("/gabarits")
 def gabarits() -> dict[str, Any]:
-    return {"gabarits": [{"cle": k, "nom": v} for k, v in latex.GABARITS.items()], "moteur": bool(latex.moteur())}
+    return {"gabarits": [{"cle": k, "nom": v} for k, v in latex.GABARITS.items()], "moteur": bool(latex.moteur()), "lanceur": systeme.TEXTES["lanceur"]}
 
 
 def _contexte(s: Session, c: Creation) -> tuple[Offre | None, Candidature | None]:

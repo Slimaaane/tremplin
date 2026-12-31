@@ -287,7 +287,7 @@ export default function Atelier() {
       <Entete titre="CV et lettres" texte="Chaque document part de ton profil. Tremplin choisit, réordonne et met en page, sans rien inventer.">
         <Link className="bouton" to="/profil"><PenLine />Mon profil</Link><Bouton variante="plein" icone={Plus} onClick={() => setCreer(true)}>Nouveau document</Bouton>
       </Entete>
-      {g && !g.moteur && <div style={{ marginBottom: 16 }}><Bandeau ton="rouge">Le moteur LaTeX est absent. Relance <span className="mono">Tremplin.command</span> : il l'installe tout seul.</Bandeau></div>}
+      {g && !g.moteur && <div style={{ marginBottom: 16 }}><Bandeau ton="rouge">Le moteur LaTeX est absent. Ferme Tremplin, puis rouvre-le avec <span className="mono">{g.lanceur}</span> : il l'installe tout seul.</Bandeau></div>}
       {data.length > 0 && <div className="filtres"><Segments nom="Type de document" valeur={filtre} changer={setFiltre} options={[{ cle: 'tous', nom: 'Tous', n: data.length }, { cle: 'cv', nom: 'CV', n: data.filter((d) => d.type === 'cv').length }, { cle: 'lettre', nom: 'Lettres', n: data.filter((d) => d.type === 'lettre').length }]} /></div>}
       {docs.length ? <div className="choix-doc">{docs.map((d, i) => (
         <Link key={d.id} to={`/cv/${d.id}`}><img className="vignette" loading={i < 12 ? 'eager' : 'lazy'} src={`/api/documents/${d.id}/apercu.png?largeur=420&v=${encodeURIComponent(d.maj_le)}`} alt="" /><span><span className="fort" style={{ display: 'block', lineHeight: 1.3 }}>{d.nom}</span><span className="doux petit">{d.type === 'cv' ? 'CV' : 'Lettre'}{d.couverture != null && `, ${d.couverture} % des mots-clés`}, {ilya(d.maj_le)}</span></span></Link>

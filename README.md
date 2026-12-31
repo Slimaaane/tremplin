@@ -1,10 +1,12 @@
 # Tremplin
 
-Ton poste de pilotage pour trouver un poste de Data Analyst / BI. Il récupère les offres, adapte ton CV LaTeX à chacune, t'aide à postuler, puis surveille les réponses. Tout tourne sur ton Mac.
+Ton poste de pilotage pour trouver un poste de Data Analyst / BI. Il récupère les offres, adapte ton CV LaTeX à chacune, t'aide à postuler, puis surveille les réponses. Tout tourne sur ton ordinateur, Mac ou Windows.
 
 ## Installer
 
-Il faut un **Mac**. Windows et Linux ne sont pas pris en charge.
+Tremplin fonctionne sur **Mac** et sur **Windows 10 ou 11**. Linux n'est pas pris en charge.
+
+### Sur Mac
 
 1. Installe [Homebrew](https://brew.sh) si tu ne l'as pas, puis les deux outils nécessaires :
 
@@ -24,6 +26,30 @@ Il faut un **Mac**. Windows et Linux ne sont pas pris en charge.
    cd tremplin && ./Tremplin.command
    ```
 
+### Sur Windows
+
+1. Ouvre **PowerShell** depuis le menu Démarrer, puis installe les trois outils nécessaires :
+
+   ```powershell
+   winget install -e --id astral-sh.uv
+   winget install -e --id OpenJS.NodeJS.LTS
+   winget install -e --id Git.Git
+   ```
+
+2. Ferme PowerShell, rouvre-le, puis récupère le projet :
+
+   ```powershell
+   git clone https://github.com/Slimaaane/tremplin.git
+   ```
+
+3. Lance-le :
+
+   ```powershell
+   cd tremplin; .\Tremplin.bat
+   ```
+
+### Au premier lancement
+
 La première fois, l'installation prend quelques minutes. L'application et tes données restent dans ce dossier.
 
 **Commence par ton profil.** Tremplin s'ouvre avec celui d'une personne fictive, Camille Exemple. Dans **Mon profil**, clique sur « Partir d'un profil vide », puis remplis le tien : tes CV et tes lettres n'utilisent que ce qui s'y trouve. Choisis ensuite tes métiers, tes régions et ton expérience dans **Réglages** : au départ, Tremplin cherche des postes de Data Analyst et de BI en Île-de-France.
@@ -32,7 +58,7 @@ Tremplin connaît les métiers de la data : analyse, BI, data engineering, data 
 
 ## Lancer
 
-Double-clique sur **`Tremplin.command`**. L'application s'ouvre dans ton navigateur, sur <http://localhost:8420>. Pour l'arrêter : `Ctrl + C` dans la fenêtre du Terminal.
+Double-clique sur **`Tremplin.command`** (Mac) ou **`Tremplin.bat`** (Windows, où il peut s'afficher « Tremplin » avec un engrenage), dans le dossier du projet. L'application s'ouvre dans ton navigateur, sur <http://localhost:8420>. Pour l'arrêter, ferme la fenêtre de commande qui s'est ouverte avec elle.
 
 Depuis un terminal :
 
@@ -43,16 +69,19 @@ uv run python -m app
 Pour qu'il tourne en permanence et te prévienne sans rien lancer :
 
 ```bash
-./demarrage-auto.sh activer
+./demarrage-auto.sh activer    # Mac
+.\Tremplin.bat activer         # Windows
 ```
 
-`./demarrage-auto.sh desactiver` annule tout.
+La même commande avec `desactiver` annule tout.
 
-Pour récupérer une nouvelle version, lance ceci dans le dossier du projet, puis rouvre `Tremplin.command`. Tes données ne bougent pas.
+Pour récupérer une nouvelle version, lance ceci dans le dossier du projet, puis rouvre Tremplin. Tes données ne bougent pas.
 
 ```bash
 git pull
 ```
+
+Si tu as activé le démarrage automatique, relance ensuite la commande `activer` : elle charge la nouvelle version.
 
 ## Les vingt premières minutes
 
@@ -162,7 +191,7 @@ Dans **Entreprises**, suis celles où tu aimerais travailler. Pour chacune : sa 
 Gmail demande un **mot de passe d'application** : active la validation en deux étapes, puis crée-le sur [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). Colle-le dans Réglages > Boîte mail.
 
 - La boîte est ouverte **en lecture seule** : rien n'est marqué comme lu, déplacé ou supprimé.
-- Seuls les messages liés à une candidature sont gardés, sur ton Mac.
+- Seuls les messages liés à une candidature sont gardés, sur ton ordinateur.
 - Chaque message est rapproché d'une candidature, puis classé : accusé de réception, refus, entretien, test, proposition, demande d'infos.
 - Le statut change après ton accord, sauf si tu actives « Mettre à jour les statuts sans me demander ».
 - Aucun e-mail ne part avant « Envoyer maintenant ».
@@ -171,7 +200,7 @@ Pas de boîte connectée ? Colle la réponse dans l'écran Réponses, elle est c
 
 ## Les notifications
 
-Réponse reçue, offre au-dessus de ton seuil, relance à faire, entretien demain. Au choix : dans l'application, sur le Mac, sur Discord (donc sur ton téléphone), ou en résumé chaque matin par e-mail. Tremplin doit tourner pour te prévenir ; la page peut être fermée.
+Réponse reçue, offre au-dessus de ton seuil, relance à faire, entretien demain. Au choix : dans l'application, sur l'ordinateur, sur Discord (donc sur ton téléphone), ou en résumé chaque matin par e-mail. Tremplin doit tourner pour te prévenir ; la page peut être fermée.
 
 ## L'IA, si tu veux
 
@@ -189,8 +218,8 @@ Ton profil et l'annonce sont alors envoyés à Claude, qui conserve les échange
 ## Tes données
 
 - Tout est dans `donnees/` : la base `tremplin.db`, les PDF et leurs sources `.tex`, une copie de la base par jour dans `sauvegardes/`.
-- Les mots de passe et les clés sont dans le Trousseau macOS, jamais dans un fichier.
-- L'application n'écoute que sur ton Mac et refuse les requêtes venues d'autres sites.
+- Les mots de passe et les clés sont dans le Trousseau de macOS ou le Gestionnaire d'identification de Windows, jamais dans un fichier.
+- L'application n'écoute que sur ton ordinateur et refuse les requêtes venues d'autres sites.
 
 **Restaurer une sauvegarde** : arrête Tremplin, supprime `donnees/tremplin.db`, `donnees/tremplin.db-wal` et `donnees/tremplin.db-shm`, puis décompresse l'archive dans `donnees/`. Elle contient la base, tes documents et les images de ton portfolio.
 
@@ -216,6 +245,7 @@ app/          serveur : collecte, score, suivi, plan, questionnaire, entretiens,
 frontend/     interface
 seed/         ton profil de départ, entreprises suivies, questions d'entretien, communes
 tests/        tests automatiques
+windows/      installation et lancement sous Windows
 donnees/      tes données
 ```
 
@@ -225,9 +255,11 @@ Lancer les tests :
 uv run pytest
 ```
 
+À chaque envoi sur GitHub, Tremplin est aussi installé et essayé sur un Windows et un Mac neufs (`.github/workflows/essais.yml`).
+
 Essayer une modification sans toucher à tes données : `TREMPLIN_DONNEES` choisit un autre dossier, `TREMPLIN_PORT` un autre port, `TREMPLIN_INTERFACE` une autre version compilée de l'interface.
 
-Après une modification de l'interface, `Tremplin.command` la reconstruit. À la main :
+Après une modification de l'interface, le lanceur la reconstruit. À la main :
 
 ```bash
 cd frontend && npm ci && npm run build
@@ -237,14 +269,15 @@ cd frontend && npm ci && npm run build
 
 | Problème | Solution |
 | --- | --- |
-| macOS bloque `Tremplin.command` | Ça arrive avec le ZIP téléchargé depuis GitHub. Récupère plutôt le projet avec `git clone`. |
-| La page ne s'ouvre pas | Relance `Tremplin.command`. Les erreurs sont dans `donnees/journaux/tremplin.log`. |
-| « Moteur LaTeX absent » | Relance `./installer.sh`. L'installation a besoin d'Internet, l'usage des CV ensuite non. |
+| Le système bloque le lanceur | Ça arrive avec le ZIP téléchargé depuis GitHub. Récupère plutôt le projet avec `git clone`. |
+| `winget` est introuvable (Windows) | Installe « Programme d'installation d'application » depuis le Microsoft Store. |
+| La page ne s'ouvre pas | Relance Tremplin. Les erreurs sont dans `donnees/journaux/tremplin.log`. |
+| « Le moteur LaTeX est absent » | Ferme Tremplin, puis rouvre-le : il l'installe tout seul. Il faut Internet cette fois-là, plus ensuite. |
 | Gmail refuse la connexion | Il faut le mot de passe d'application de 16 lettres, pas ton mot de passe habituel. |
-| Pas de notification sur le Mac | Autorise « Éditeur de script » dans Réglages Système > Notifications. |
+| Pas de notification sur l'ordinateur | Sur Mac, autorise « Éditeur de script » dans Réglages Système > Notifications. Sur Windows, autorise « Windows PowerShell » dans Paramètres > Système > Notifications. |
 | Aucune offre n'arrive de tes alertes | Vérifie que l'alerte part bien vers l'adresse connectée à Tremplin, puis Réponses > Relever maintenant. |
 | Une source est en erreur | Réglages > Sources d'offres > Dernière collecte donne la raison. Les autres continuent. |
-| Le port 8420 est pris | `TREMPLIN_PORT=8500 uv run python -m app` |
+| Le port 8420 est pris | Sur Mac : `TREMPLIN_PORT=8500 ./Tremplin.command`. Sur Windows : `$env:TREMPLIN_PORT=8500; .\Tremplin.bat` |
 
 ## Licence
 

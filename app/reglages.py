@@ -64,7 +64,7 @@ DEFAUTS: dict[str, Any] = {
 
 def _entreprises_par_defaut() -> list[dict[str, Any]]:
     fichier = config.SEED / "entreprises.json"
-    return json.loads(fichier.read_text()) if fichier.exists() else []
+    return json.loads(fichier.read_text(encoding="utf-8")) if fichier.exists() else []
 
 
 def _enregistre(s: Session, cle: str) -> Any:

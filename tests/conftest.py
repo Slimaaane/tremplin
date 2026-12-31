@@ -38,4 +38,4 @@ def exemple():
     from app import config
     from app.profil import Profil
 
-    return Profil.model_validate_json((config.SEED / "profil.exemple.json").read_text())
+    return Profil.model_validate_json((config.SEED / "profil.exemple.json").read_text(encoding="utf-8"))
